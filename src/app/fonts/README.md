@@ -2,7 +2,7 @@
 
 Self-hosted with `next/font/local` (see `src/app/layout.tsx`). All three are licensed under the
 [SIL Open Font License 1.1](https://openfontlicense.org): Fraunces (The Fraunces Project Authors),
-Inter (The Inter Project Authors), JetBrains Mono (The JetBrains Mono Project Authors).
+Inter (The Inter Project Authors), JetBrains Mono (The JetBrains Mono Project Authors). Full text and copyright notices: `OFL.txt`.
 
 They are Google Fonts' Latin subsets, trimmed for speed with `scripts/subset-fonts.py`:
 
