@@ -20,7 +20,7 @@ export const siteConfig = {
  * so bump this after `npm run icons`: the new number changes the icon URLs (?v=) and every
  * browser loads the new icons.
  */
-export const iconVersion = "2";
+export const iconVersion = "3";
 
 /** Icon file in /public with the current version, e.g. /favicon.ico?v=2 */
 export const iconUrl = (file: string) => `/${file}?v=${iconVersion}`;

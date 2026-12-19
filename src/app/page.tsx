@@ -7,7 +7,6 @@ import { Results } from "@/components/sections/Results";
 import { HowISell } from "@/components/sections/HowISell";
 import { Deals } from "@/components/sections/Deals";
 import { Experience } from "@/components/sections/Experience";
-import { AIWorkflow } from "@/components/sections/AIWorkflow";
 import { Skills } from "@/components/sections/Skills";
 import { Video, toEmbedUrl } from "@/components/sections/Video";
 import { Education } from "@/components/sections/Education";
@@ -22,7 +21,6 @@ export default function Home() {
     "how-i-sell",
     "deals",
     "experience",
-    "ai-workflow",
     "skills",
     ...(showVideo ? ["video"] : []),
     "education",
@@ -39,7 +37,6 @@ export default function Home() {
         <HowISell index={n("how-i-sell")} />
         <Deals index={n("deals")} />
         <Experience index={n("experience")} />
-        <AIWorkflow index={n("ai-workflow")} />
         <Skills index={n("skills")} />
         {showVideo ? <Video index={n("video")} /> : null}
         <Education index={n("education")} />

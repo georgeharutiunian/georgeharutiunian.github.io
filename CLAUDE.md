@@ -38,7 +38,7 @@ AE role in SaaS/AI first, SDR/BDR second. Live at https://georgeharutiunian.gith
 | Desktop extras (Lenis, pinned pipeline; GSAP, lazy) | `src/components/motion/runtime.ts` |
 | Tool / employer logo registry | `src/components/ui/logos.ts`, files in `public/logos/` |
 | Social image (built at build time) | `src/app/og-image.png/route.tsx` |
-| Favicon and app icons (gold line portrait) | sources in `scripts/icon/`, files in `public/` (`npm run icons`) |
+| Favicon and app icons (George's cartoon) | source `scripts/icon/george-cartoon.webp`, files in `public/` (`npm run icons`) |
 | CV | `public/George-Harutyunyan-CV.pdf` (if missing: buttons hide, build warns) |
 
 ## Design system: "Boardroom"
@@ -72,10 +72,10 @@ primary actions). No purple/blue AI gradients, neon glows or glassmorphism.
   from 640px (40px on phones, 96px on desktop, 25% under the old size). Sizes live in the
   `.cover` CSS variables. On desktop the photo shrinks on short screens (`100svh - 35rem`) so
   the name, pitch and buttons fit the first screen.
-- Site icon: a gold line portrait of George on navy, drawn from his headshot. Never initials or
-  a monogram ("GH" is gone everywhere). 16 and 32 px use the bolder `portrait-small.svg`.
-  After `npm run icons`, bump `iconVersion` in `src/config.ts`: browsers keep old tab icons
-  until the icon URL changes.
+- Site icon: George's own cartoon portrait (navy hair, gold outline), a sticker on a clear
+  background in the tab; on a navy square for the iPhone and Android home screen icons. Never
+  initials or a monogram ("GH" is gone everywhere). After `npm run icons`, bump `iconVersion`
+  in `src/config.ts`: browsers keep old tab icons until the icon URL changes.
 - Layout: ~1200px max width (`container-site`), section padding 120px+ desktop / 72px mobile
   (`section-pad`). Cards: surface, 1px border, 16px radius, gold top hairline on hover.
 - Icons: lucide-react. Tool logos: real logos only (simple-icons or official files), shown
@@ -147,6 +147,5 @@ GoatCounter (`georgeharutiunian`), production only. Events: `cv-download`, `cale
 
 ## Open items (TODO(George))
 
-- `src/content/profile.ts`: confirm the AI workflow wording, then set `needsReview: false`.
 - `src/content/profile.ts`: add a real figure for the Demo pipeline stage, if there is one.
 - `src/components/ui/logos.ts`: add the official Zocdoc logo (`public/logos/employers/zocdoc.svg`).

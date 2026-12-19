@@ -14,11 +14,15 @@ const subscribeNoop = () => () => {};
 const isMacClient = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 
 export function Nav({ hasCv, showVideo }: { hasCv: boolean; showVideo: boolean }) {
-  // The video link only appears once profile.videoUrl is set.
+  // The video link only appears once profile.videoUrl is set (just before Contact).
   const sections = useMemo(
     () =>
       showVideo
-        ? [...navSections.slice(0, 6), { id: "video", label: "Video" }, navSections[6]]
+        ? [
+            ...navSections.filter((s) => s.id !== "contact"),
+            { id: "video", label: "Video" },
+            ...navSections.filter((s) => s.id === "contact"),
+          ]
         : [...navSections],
     [showVideo],
   );

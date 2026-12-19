@@ -1,45 +1,120 @@
 /**
- * Generates the favicon and app icons (a gold line portrait of George on navy) into /public.
- * Run with `npm run icons` after changing scripts/icon/*.svg (the files are committed).
- *   favicon.ico (16/32/48), apple-touch-icon.png (180), icon-192.png, icon-512.png,
- *   icon-maskable-512.png
- * 16 and 32 px use portrait-small.svg (bolder, fewer details); bigger sizes use portrait.svg.
- * Then bump `iconVersion` in src/config.ts, or browsers keep showing their saved old icons.
+ * Generates the favicon and app icons from George's cartoon portrait into /public.
+ * Run with `npm run icons` after replacing scripts/icon/george-cartoon.webp (the files are
+ * committed), then bump `iconVersion` in src/config.ts, or browsers keep their saved icons.
+ *   favicon.ico (16/32/48), icon-192.png, icon-512.png: the portrait on a clear background
+ *   apple-touch-icon.png (180), icon-maskable-512.png: on a navy square (those need a fill)
+ * The source is a sticker on a transparent background. It is cleaned first: faint specks
+ * around it are dropped and its edge is kept smooth.
  */
-import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const root = path.resolve(import.meta.dirname, "..");
 const pub = (f) => path.join(root, "public", f);
-const NAVY = "#0D1B2A";
+const SOURCE = path.join(root, "scripts/icon/george-cartoon.webp");
+const NAVY = { r: 13, g: 27, b: 42, alpha: 1 };
 
-/** The drawing inside an SVG file, without its outer <svg> tag or comments. */
-async function drawing(file) {
-  const svg = await readFile(path.join(root, "scripts/icon", file), "utf8");
-  return svg
-    .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/^[\s\S]*?<svg[^>]*>/, "")
-    .replace(/<\/svg>\s*$/, "");
+/** Clean the sticker and crop it to a transparent square, as a PNG buffer. */
+async function cleanSticker() {
+  const { data, info } = await sharp(SOURCE)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const n = w * h;
+
+  // Alpha: near-clear specks become clear, the nearly opaque body becomes fully opaque,
+  // and the anti-aliased edge in between is stretched to the full range.
+  const LOW = 10;
+  const HIGH = 250;
+  for (let i = 0; i < n; i++) {
+    const a = data[i * 4 + 3];
+    data[i * 4 + 3] = a <= LOW ? 0 : a >= HIGH ? 255 : Math.round(((a - LOW) / (HIGH - LOW)) * 255);
+  }
+
+  // Keep only the largest connected shape (the portrait), drop anything else.
+  const label = new Int32Array(n).fill(-1);
+  const sizes = [];
+  const stack = [];
+  for (let start = 0; start < n; start++) {
+    if (label[start] !== -1 || data[start * 4 + 3] === 0) continue;
+    const id = sizes.length;
+    let size = 0;
+    label[start] = id;
+    stack.push(start);
+    while (stack.length) {
+      const p = stack.pop();
+      size++;
+      const x = p % w;
+      const y = (p - x) / w;
+      for (const q of [x > 0 && p - 1, x < w - 1 && p + 1, y > 0 && p - w, y < h - 1 && p + w]) {
+        if (q !== false && label[q] === -1 && data[q * 4 + 3] !== 0) {
+          label[q] = id;
+          stack.push(q);
+        }
+      }
+    }
+    sizes.push(size);
+  }
+  const keep = sizes.reduce((best, size, id) => (size > sizes[best] ? id : best), 0);
+  let minX = w;
+  let minY = h;
+  let maxX = 0;
+  let maxY = 0;
+  for (let p = 0; p < n; p++) {
+    if (label[p] !== keep) {
+      data[p * 4 + 3] = 0;
+      continue;
+    }
+    const x = p % w;
+    const y = (p - x) / w;
+    minX = Math.min(minX, x);
+    maxX = Math.max(maxX, x);
+    minY = Math.min(minY, y);
+    maxY = Math.max(maxY, y);
+  }
+
+  // Crop to the portrait and centre it on a transparent square.
+  const cropW = maxX - minX + 1;
+  const cropH = maxY - minY + 1;
+  const side = Math.max(cropW, cropH);
+  const cropped = await sharp(data, { raw: { width: w, height: h, channels: 4 } })
+    .extract({ left: minX, top: minY, width: cropW, height: cropH })
+    .png()
+    .toBuffer();
+  return sharp({
+    create: { width: side, height: side, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+  })
+    .composite([
+      {
+        input: cropped,
+        left: Math.round((side - cropW) / 2),
+        top: Math.round((side - cropH) / 2),
+      },
+    ])
+    .png()
+    .toBuffer();
 }
 
-const full = await drawing("portrait.svg");
-const small = await drawing("portrait-small.svg");
+const sticker = await cleanSticker();
 
-/**
- * shape: "rounded" (transparent corners, like the tab icon) | "square" (full bleed, for
- * platforms that apply their own mask). scale shrinks the drawing toward the centre.
- */
-async function render(size, { art = full, shape = "rounded", scale = 1 } = {}) {
-  const radius = shape === "rounded" ? (size <= 32 ? 120 : 146) : 0;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-    <rect width="640" height="640" rx="${radius}" fill="${NAVY}"/>
-    <g transform="translate(320 320) scale(${scale}) translate(-320 -320)">${art}</g>
-  </svg>`;
-  // Draw at four times the size, then scale down, for clean edges at small sizes.
-  const big = Math.max(size * 4, 256);
-  return sharp(Buffer.from(svg), { density: (72 * big) / 640 })
-    .resize(size, size)
+/** The portrait at `size`, filling `scale` of the square, on a clear or navy background. */
+async function render(size, { scale = 1, background = null } = {}) {
+  const inner = Math.round(size * scale);
+  let art = sharp(sticker).resize(inner, inner, { kernel: "lanczos3" });
+  if (size <= 32) art = art.sharpen({ sigma: 0.5 });
+  const offset = Math.round((size - inner) / 2);
+  return sharp({
+    create: {
+      width: size,
+      height: size,
+      channels: 4,
+      background: background ?? { r: 0, g: 0, b: 0, alpha: 0 },
+    },
+  })
+    .composite([{ input: await art.png().toBuffer(), left: offset, top: offset }])
     .png({ compressionLevel: 9 })
     .toBuffer();
 }
@@ -66,15 +141,24 @@ function toIco(images) {
   return Buffer.concat([header, ...images.map((i) => i.png)]);
 }
 
-const ico = [
-  { size: 16, png: await render(16, { art: small }) },
-  { size: 32, png: await render(32, { art: small }) },
-  { size: 48, png: await render(48) },
-];
+/** Flat cartoon colours compress well to a palette PNG, about a third of the size. */
+const compact = async (png) =>
+  sharp(await png)
+    .png({ palette: true, quality: 95, effort: 10, compressionLevel: 9 })
+    .toBuffer();
+
+const ico = [];
+for (const size of [16, 32, 48]) ico.push({ size, png: await render(size) });
 await writeFile(pub("favicon.ico"), toIco(ico));
-await writeFile(pub("apple-touch-icon.png"), await render(180, { shape: "square", scale: 0.92 }));
-await writeFile(pub("icon-192.png"), await render(192));
-await writeFile(pub("icon-512.png"), await render(512));
-// Maskable: the drawing stays inside the central safe circle (80% of the width)
-await writeFile(pub("icon-maskable-512.png"), await render(512, { shape: "square", scale: 0.78 }));
+await writeFile(pub("icon-192.png"), await compact(render(192)));
+await writeFile(pub("icon-512.png"), await compact(render(512)));
+await writeFile(
+  pub("apple-touch-icon.png"),
+  await compact(render(180, { scale: 0.84, background: NAVY })),
+);
+// Maskable: the portrait stays inside the central safe circle (80% of the width)
+await writeFile(
+  pub("icon-maskable-512.png"),
+  await compact(render(512, { scale: 0.7, background: NAVY })),
+);
 console.log("Icons written to /public");
