@@ -15,6 +15,16 @@ export const siteConfig = {
   goatcounterCode: env(process.env.NEXT_PUBLIC_GOATCOUNTER_CODE, "georgeharutiunian"),
 } as const;
 
+/**
+ * Version of the favicon and app icons. Browsers keep a saved tab icon for a long time,
+ * so bump this after `npm run icons`: the new number changes the icon URLs (?v=) and every
+ * browser loads the new icons.
+ */
+export const iconVersion = "2";
+
+/** Icon file in /public with the current version, e.g. /favicon.ico?v=2 */
+export const iconUrl = (file: string) => `/${file}?v=${iconVersion}`;
+
 export const formspreeEndpoint = siteConfig.formspreeId
   ? `https://formspree.io/f/${siteConfig.formspreeId}`
   : "";

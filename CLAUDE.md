@@ -74,6 +74,8 @@ primary actions). No purple/blue AI gradients, neon glows or glassmorphism.
   the name, pitch and buttons fit the first screen.
 - Site icon: a gold line portrait of George on navy, drawn from his headshot. Never initials or
   a monogram ("GH" is gone everywhere). 16 and 32 px use the bolder `portrait-small.svg`.
+  After `npm run icons`, bump `iconVersion` in `src/config.ts`: browsers keep old tab icons
+  until the icon URL changes.
 - Layout: ~1200px max width (`container-site`), section padding 120px+ desktop / 72px mobile
   (`section-pad`). Cards: surface, 1px border, 16px radius, gold top hairline on hover.
 - Icons: lucide-react. Tool logos: real logos only (simple-icons or official files), shown
