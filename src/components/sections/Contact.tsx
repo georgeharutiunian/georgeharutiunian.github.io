@@ -1,7 +1,7 @@
 import { ArrowUpRight, Phone } from "lucide-react";
 import { LinkedInIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
 import { formspreeEndpoint } from "@/config";
-import { identity, links, secondaryPhoto } from "@/content/profile";
+import { identity, links, sectionCopy, secondaryPhoto } from "@/content/profile";
 import { Photo } from "@/components/ui/Photo";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ContactForm } from "./ContactForm";
@@ -14,6 +14,9 @@ export function Contact({
   index: string;
   hasSecondaryPhoto: boolean;
 }) {
+  const linkedinHandle = links.linkedin
+    .replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, "")
+    .replace(/\/$/, "");
   const channels = [
     {
       href: links.tel,
@@ -39,7 +42,7 @@ export function Contact({
     {
       href: links.linkedin,
       label: "LinkedIn",
-      detail: "in/georgeharutiunian",
+      detail: linkedinHandle,
       icon: <LinkedInIcon size={14} />,
       external: true,
     },
@@ -56,14 +59,14 @@ export function Contact({
             <p className="flex items-center gap-3 eyebrow" data-reveal>
               <span className="mono-num">{index}</span>
               <span aria-hidden="true" className="h-px w-8 bg-gold" />
-              Contact
+              {sectionCopy.contact.eyebrow}
             </p>
             <h2
               id="contact-title"
               data-reveal
               className="mt-5 font-display text-[clamp(2.75rem,1.6rem+4.4vw,5.25rem)] leading-[0.98] tracking-[-0.03em]"
             >
-              Let&apos;s talk about your pipeline.
+              {sectionCopy.contact.title}
             </h2>
 
             {hasSecondaryPhoto ? (
@@ -120,7 +123,7 @@ export function Contact({
 
             <ul
               data-reveal
-              className="mt-10 grid gap-3 sm:grid-cols-2"
+              className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
               aria-label="Other ways to reach me"
             >
               {channels.map(({ href, label, detail, icon, external }) => (
@@ -152,7 +155,7 @@ export function Contact({
               <ContactForm />
             ) : (
               <div className="card p-8">
-                <p className="font-display text-2xl">The fastest way to reach me is email.</p>
+                <p className="font-display text-2xl">{sectionCopy.contact.noFormNote}</p>
                 <CopyEmailButton className="mt-6" />
               </div>
             )}

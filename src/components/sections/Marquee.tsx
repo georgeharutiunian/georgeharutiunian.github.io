@@ -22,6 +22,28 @@ export function MarqueeControls({ targetId }: { targetId: string }) {
     if (!root) return;
     const rows = Array.from(root.querySelectorAll<HTMLElement>(".marquee"));
 
+    // The track is two equal halves and loops by -50%. The page ships one copy per
+    // half; screens wider than a copy get more, with a longer duration so the speed
+    // stays the same.
+    const fill = () =>
+      rows.forEach((row) => {
+        const track = row.querySelector<HTMLElement>(".marquee-track");
+        const lists = track ? Array.from(track.querySelectorAll<HTMLElement>(":scope > ul")) : [];
+        const clone = lists.at(-1);
+        const copy = lists[0]?.getBoundingClientRect().width ?? 0;
+        if (!track || !clone || copy === 0) return;
+        const perHalf = Math.max(1, Math.ceil(row.clientWidth / copy));
+        for (let n = lists.length; n < perHalf * 2; n++) track.append(clone.cloneNode(true));
+        row.style.setProperty("--marquee-copies", String(Math.max(perHalf, lists.length / 2)));
+      });
+    fill();
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(fill, 200);
+    };
+    window.addEventListener("resize", onResize);
+
     const io = new IntersectionObserver(([entry]) => {
       rows.forEach((m) => m.classList.toggle("is-offscreen", !entry.isIntersecting));
     });
@@ -43,6 +65,8 @@ export function MarqueeControls({ targetId }: { targetId: string }) {
       row.addEventListener("pointerleave", normal);
     });
     return () => {
+      window.removeEventListener("resize", onResize);
+      window.clearTimeout(resizeTimer);
       io.disconnect();
       rows.forEach((row) => {
         row.removeEventListener("pointerenter", slow);

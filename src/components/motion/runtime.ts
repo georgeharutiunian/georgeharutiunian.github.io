@@ -1,8 +1,10 @@
 /**
- * Scroll-driven motion: GSAP + ScrollTrigger, synced with Lenis smooth scroll.
- * Loaded lazily after first paint by <MotionRuntime/>, only when motion is
- * allowed. Animates transform/opacity only. Returns a cleanup that kills every
- * ScrollTrigger, Lenis and observer, and puts elements in their final state.
+ * Desktop-only scroll motion: Lenis smooth scrolling (mouse and trackpad) synced
+ * with GSAP ScrollTrigger, and the pinned pipeline story. Loaded lazily by
+ * <MotionRuntime/> after first paint, only on desktop-size screens and only
+ * when motion is allowed. Reveals, quota bars, the timeline and the parallax
+ * run without a library in ./scroll-lite. Returns a cleanup that kills every
+ * ScrollTrigger and Lenis and puts the pipeline back in its static layout.
  */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,76 +22,34 @@ export function initMotion(): () => void {
   const win = window as MotionWindow;
   const disposers: Array<() => void> = [];
 
-  // ── Lenis smooth scroll, driven by GSAP's ticker ────────────────────────────
-  const lenis = new Lenis({ lerp: 0.12, smoothWheel: true, autoRaf: false });
-  win.__ghLenis = lenis;
-  lenis.on("scroll", ScrollTrigger.update);
-  const raf = (time: number) => lenis.raf(time * 1000);
-  gsap.ticker.add(raf);
-  gsap.ticker.lagSmoothing(0);
+  // ── Lenis smooth scroll for wheels and trackpads, driven by GSAP's ticker ───
+  // Touch screens keep native scrolling.
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const lenis = new Lenis({ lerp: 0.12, smoothWheel: true, autoRaf: false });
+    win.__ghLenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
 
-  // Pause smooth scrolling while a modal dialog is open.
-  let dialogOpen = false;
-  const classObserver = new MutationObserver(() => {
-    const open = root.classList.contains("dialog-open");
-    if (open === dialogOpen) return;
-    dialogOpen = open;
-    if (open) lenis.stop();
-    else lenis.start();
-  });
-  classObserver.observe(root, { attributes: true, attributeFilter: ["class"] });
+    // Pause smooth scrolling while a modal dialog is open.
+    let dialogOpen = false;
+    const classObserver = new MutationObserver(() => {
+      const open = root.classList.contains("dialog-open");
+      if (open === dialogOpen) return;
+      dialogOpen = open;
+      if (open) lenis.stop();
+      else lenis.start();
+    });
+    classObserver.observe(root, { attributes: true, attributeFilter: ["class"] });
 
-  disposers.push(() => {
-    classObserver.disconnect();
-    gsap.ticker.remove(raf);
-    lenis.destroy();
-    delete win.__ghLenis;
-  });
-
-  // The CSS intro has finished by now; drop the class so nothing replays.
-  const introTimer = window.setTimeout(() => root.classList.remove("intro"), 1600);
-  disposers.push(() => window.clearTimeout(introTimer));
-
-  // ── Staggered section reveals (CSS transitions, power3.out) ─────────────────
-  let queue: HTMLElement[] = [];
-  let frame = 0;
-  const flush = () => {
-    frame = 0;
-    queue
-      .map((el) => ({ el, r: el.getBoundingClientRect() }))
-      .sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left)
-      .forEach(({ el }, i) => {
-        el.style.setProperty("--reveal-delay", `${Math.min(i, 6) * 0.08}s`);
-        el.classList.add("is-revealed");
-        window.setTimeout(() => el.style.removeProperty("--reveal-delay"), 1600);
-      });
-    queue = [];
-  };
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        revealObserver.unobserve(entry.target);
-        queue.push(entry.target as HTMLElement);
-      }
-      if (queue.length && !frame) frame = requestAnimationFrame(flush);
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
-  );
-  document
-    .querySelectorAll<HTMLElement>("[data-reveal]:not(.is-revealed)")
-    .forEach((el) => revealObserver.observe(el));
-  disposers.push(() => {
-    revealObserver.disconnect();
-    cancelAnimationFrame(frame);
-  });
-
-  const ctx = gsap.context(() => {
-    quotaBars();
-    timeline();
-    parallax();
-  });
-  disposers.push(() => ctx.revert());
+    disposers.push(() => {
+      classObserver.disconnect();
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+      delete win.__ghLenis;
+    });
+  }
 
   // Pinned pipeline story: desktop with enough height only.
   const mm = gsap.matchMedia();
@@ -112,115 +72,7 @@ export function initMotion(): () => void {
 
   return () => {
     for (const dispose of disposers.reverse()) dispose();
-    // Whatever was mid-animation snaps to its final state.
-    document
-      .querySelectorAll("[data-reveal], .quota-fill, .quota-tick, .timeline-progress")
-      .forEach((el) => el.classList.add("is-revealed", "is-done"));
-    document.querySelectorAll<HTMLElement>(".quota-pct").forEach((el) => {
-      if (el.dataset.to) el.textContent = el.dataset.to;
-    });
-    document
-      .querySelectorAll<SVGElement>(".timeline-progress")
-      .forEach((el) => el.style.removeProperty("transform"));
   };
-}
-
-// ── Quota bars: fill to 100%, pause, then push past it with the gold tick ────
-
-function quotaBars() {
-  gsap.utils.toArray<HTMLElement>(".quota-row").forEach((row) => {
-    const fill = row.querySelector<HTMLElement>(".quota-fill");
-    const tick = row.querySelector<HTMLElement>(".quota-tick");
-    const pct = row.querySelector<HTMLElement>(".quota-pct");
-    if (!fill || !tick || !pct || fill.classList.contains("is-done")) return;
-
-    const target = Number(fill.dataset.fill);
-    const quota = Number(fill.dataset.quota);
-    const finalPct = Number(pct.dataset.to);
-    const count = { v: 0 };
-    const showCount = () => (pct.textContent = String(Math.round(count.v)));
-    pct.textContent = "0";
-
-    const done = () => {
-      fill.classList.add("is-done");
-      tick.classList.add("is-done");
-      gsap.set([fill, tick], { clearProps: "transform,opacity" });
-      pct.textContent = String(finalPct);
-    };
-
-    const tl = gsap.timeline({ paused: true, onComplete: done });
-    tl.fromTo(fill, { scaleX: 0 }, { scaleX: quota, duration: 1.05, ease: "power3.out" }, 0)
-      .fromTo(
-        count,
-        { v: 0 },
-        { v: 100, duration: 1.05, ease: "power3.out", onUpdate: showCount },
-        0,
-      )
-      .to(fill, { scaleX: target, duration: 0.75, ease: "back.out(2.4)" }, "+=0.35")
-      .to(count, { v: finalPct, duration: 0.6, ease: "power2.out", onUpdate: showCount }, "<")
-      .fromTo(
-        tick,
-        { scale: 0.4, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(3)" },
-        "-=0.3",
-      );
-
-    ScrollTrigger.create({
-      trigger: row,
-      start: "top 85%",
-      once: true,
-      onEnter: () => tl.play(),
-    });
-  });
-}
-
-// ── Experience: the gold line draws as you scroll, nodes light up ───────────
-
-function timeline() {
-  const wrap = document.querySelector<HTMLElement>("[data-timeline]");
-  const line = wrap?.querySelector<SVGElement>(".timeline-progress");
-  if (!wrap || !line) return;
-
-  ScrollTrigger.create({
-    trigger: wrap,
-    start: "top 70%",
-    end: "bottom 70%",
-    onUpdate: (self) => {
-      line.style.transform = `scaleY(${self.progress.toFixed(4)})`;
-    },
-    onRefresh: (self) => {
-      line.style.transform = `scaleY(${self.progress.toFixed(4)})`;
-    },
-  });
-
-  gsap.utils.toArray<HTMLElement>("[data-timeline-node]").forEach((node) => {
-    ScrollTrigger.create({
-      trigger: node,
-      start: "top+=40 70%",
-      toggleClass: { targets: node, className: "is-active" },
-    });
-  });
-}
-
-// ── Hero: slow parallax on the headshot and its frame ────────────────────────
-
-function parallax() {
-  const hero = document.getElementById("top");
-  if (!hero) return;
-  gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-    const speed = Number(el.dataset.parallax) || 0;
-    gsap.to(el, {
-      y: () => speed * window.innerHeight * 1.2,
-      ease: "none",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: "bottom top",
-        scrub: true,
-        invalidateOnRefresh: true,
-      },
-    });
-  });
 }
 
 // ── How I sell: pinned scroll story (≈3 viewport heights) ───────────────────

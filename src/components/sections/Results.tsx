@@ -1,4 +1,4 @@
-import { quotaResults } from "@/content/profile";
+import { quotaResults, sectionCopy } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 /** Bars run from 0% to 120%; the 100% line sits at 83.3%. */
@@ -11,9 +11,9 @@ export function Results({ index }: { index: string }) {
         <SectionHeading
           id="results-title"
           index={index}
-          eyebrow="Results · Quota attainment"
-          title="I beat quota in every AE role, and the results grew each time."
-          intro="112% at 10Web, 107% at Solicy, 102% at Zocdoc. Each bar fills to quota, then past it."
+          eyebrow={sectionCopy.results.eyebrow}
+          title={sectionCopy.results.title}
+          intro={sectionCopy.results.intro}
         />
 
         <ul className="space-y-12 md:space-y-14" data-quota-bars>
@@ -39,7 +39,7 @@ export function Results({ index }: { index: string }) {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="rounded-full border border-success/40 px-2 py-0.5 font-mono text-[0.6875rem] tracking-wide text-success"
+                      className="quota-badge rounded-full border border-success/40 px-2 py-0.5 font-mono text-[0.6875rem] tracking-wide text-success"
                     >
                       ▲ {over}% above quota
                     </span>

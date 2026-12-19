@@ -8,13 +8,15 @@ type PhotoProps = {
   alt: string;
   sizes: string;
   priority?: boolean;
+  /** Overrides the fetch priority that `priority` implies. */
+  fetchPriority?: "high" | "low" | "auto";
   className?: string;
   imgClassName?: string;
   /** Keeps the face centered when the frame isn't square (4:5, circle...). */
   objectPosition?: string;
 };
 
-const srcSet = (base: string, widths: readonly number[], full: number, ext: string) =>
+export const photoSrcSet = (base: string, widths: readonly number[], full: number, ext: string) =>
   widths.map((w) => `${base}${w === full ? "" : `-${w}`}.${ext} ${w}w`).join(", ");
 
 /**
@@ -29,14 +31,15 @@ export function Photo({
   alt,
   sizes,
   priority = false,
+  fetchPriority,
   className,
   imgClassName,
   objectPosition = "50% 40%",
 }: PhotoProps) {
   return (
     <picture className={cn("block", className)}>
-      <source type="image/avif" srcSet={srcSet(base, widths, width, "avif")} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(base, widths, width, "webp")} sizes={sizes} />
+      <source type="image/avif" srcSet={photoSrcSet(base, widths, width, "avif")} sizes={sizes} />
+      <source type="image/webp" srcSet={photoSrcSet(base, widths, width, "webp")} sizes={sizes} />
       {/* Static export: <picture> with pre-built AVIF/WebP instead of next/image */}
       <img
         src={`${base}.webp`}
@@ -45,8 +48,8 @@ export function Photo({
         alt={alt}
         sizes={sizes}
         loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        decoding={priority ? "sync" : "async"}
+        fetchPriority={fetchPriority ?? (priority ? "high" : "auto")}
+        decoding="async"
         className={cn("photo-img", imgClassName)}
         style={{ objectPosition }}
       />

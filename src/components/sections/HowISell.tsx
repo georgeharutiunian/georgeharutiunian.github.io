@@ -1,4 +1,4 @@
-import { pipelineStages } from "@/content/profile";
+import { pipelineStages, sectionCopy } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ToolLogo } from "@/components/ui/ToolLogo";
 
@@ -31,9 +31,9 @@ export function HowISell({ index }: { index: string }) {
         <SectionHeading
           id="how-title"
           index={index}
-          eyebrow="How I sell · Full-cycle sales"
-          title="From first cold call to closed-won and expansion."
-          intro="I find my own deals, run the whole sales process, and close. Here is how a deal moves through my pipeline, stage by stage."
+          eyebrow={sectionCopy.howISell.eyebrow}
+          title={sectionCopy.howISell.title}
+          intro={sectionCopy.howISell.intro}
         />
       </div>
 

@@ -2,10 +2,12 @@
 
 import { useEffect } from "react";
 import { scrollToSection } from "@/lib/scroll";
+import { openRecruiterView } from "@/lib/ui-events";
 
 /**
  * In-page links (#section) scroll with the same offset, smoothness and focus
- * handling everywhere. #recruiter is left alone: it opens the recruiter view.
+ * handling everywhere. #recruiter opens the recruiter view, and focus returns to
+ * the link when it closes.
  */
 export function InPageLinks() {
   useEffect(() => {
@@ -23,7 +25,12 @@ export function InPageLinks() {
       const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="#"]');
       if (!link) return;
       const id = link.getAttribute("href")?.slice(1);
-      if (!id || id === "recruiter" || !document.getElementById(id)) return;
+      if (id === "recruiter") {
+        e.preventDefault();
+        openRecruiterView();
+        return;
+      }
+      if (!id || !document.getElementById(id)) return;
       e.preventDefault();
       scrollToSection(id);
     };

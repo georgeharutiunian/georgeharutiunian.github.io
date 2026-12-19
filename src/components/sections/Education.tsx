@@ -1,5 +1,5 @@
 import { Award, GraduationCap, Languages as LanguagesIcon } from "lucide-react";
-import { certifications, education, languages } from "@/content/profile";
+import { certifications, education, languages, sectionCopy } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Education({ index }: { index: string }) {
@@ -9,8 +9,8 @@ export function Education({ index }: { index: string }) {
         <SectionHeading
           id="education-title"
           index={index}
-          eyebrow="Education · Certifications · Languages"
-          title="Education, certifications and languages."
+          eyebrow={sectionCopy.education.eyebrow}
+          title={sectionCopy.education.title}
         />
         <div className="grid gap-4 lg:grid-cols-3">
           <div data-reveal className="card card-hairline p-6 sm:p-7">

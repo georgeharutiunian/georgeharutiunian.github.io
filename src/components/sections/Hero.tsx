@@ -1,11 +1,27 @@
 import { ArrowUpRight, Download, MapPin, Timer } from "lucide-react";
+import { preload } from "react-dom";
 import { cvPath, headlineMetrics, headshot, identity, links } from "@/content/profile";
 import { Counter } from "@/components/ui/Counter";
-import { Photo, PhotoPlaceholder } from "@/components/ui/Photo";
+import { Photo, PhotoPlaceholder, photoSrcSet } from "@/components/ui/Photo";
 import { Magnetic } from "@/components/motion/Magnetic";
+
+const HEADSHOT_SIZES =
+  "(min-width: 1280px) 440px, (min-width: 1024px) 36vw, (min-width: 640px) 400px, 88vw";
 
 export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: boolean }) {
   const heroMetrics = headlineMetrics.filter((m) => m.hero);
+  if (hasHeadshot) {
+    // Desktop: the headshot is the biggest thing on screen, so fetch it first.
+    // Phones: it sits below the fold, so it waits behind the text and fonts.
+    preload(`${headshot.base}.avif`, {
+      as: "image",
+      type: "image/avif",
+      imageSrcSet: photoSrcSet(headshot.base, headshot.widths, headshot.width, "avif"),
+      imageSizes: HEADSHOT_SIZES,
+      fetchPriority: "high",
+      media: "(min-width: 1024px)",
+    });
+  }
   return (
     <section id="top" aria-labelledby="hero-title" className="relative z-10 pt-28 md:pt-36">
       <div className="container-site grid items-center gap-x-10 gap-y-14 lg:grid-cols-12">
@@ -20,7 +36,7 @@ export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: bool
 
           <h1
             id="hero-title"
-            className="mt-8 font-display text-display font-[420] tracking-[-0.035em] [font-variation-settings:'SOFT'_60,'opsz'_144]"
+            className="mt-8 font-display text-display font-[420] tracking-[-0.035em] [font-variation-settings:'opsz'_144]"
           >
             <span className="reveal-line">
               <span>{identity.firstName}</span>
@@ -30,7 +46,8 @@ export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: bool
             </span>
           </h1>
 
-          <div className="intro-fade" style={{ "--intro-delay": "0.4s" } as React.CSSProperties}>
+          {/* Headline fades in; the pitch below is visible from the first frame (it's the LCP) */}
+          <div className="intro-fade" style={{ "--intro-delay": "0.35s" } as React.CSSProperties}>
             <p className="mt-7 font-display text-h3 text-gold-text">{identity.title}</p>
             <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.78rem] tracking-wide text-muted uppercase">
               {identity.focusAreas.map((area, i) => (
@@ -44,8 +61,8 @@ export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: bool
                 </span>
               ))}
             </p>
-            <p className="mt-6 max-w-xl text-lead text-text">{identity.pitch}</p>
           </div>
+          <p className="intro-settle mt-6 max-w-xl text-lead text-text">{identity.pitch}</p>
 
           <div
             className="intro-fade mt-9 flex flex-wrap items-center gap-3"
@@ -85,36 +102,36 @@ export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: bool
           </p>
         </div>
 
-        {/* Headshot: thin gold frame, Boardroom photo treatment, slow parallax */}
+        {/* Headshot: thin gold frame, Boardroom photo treatment, slow parallax.
+            The photo and its gold frame move together; only the faint outline stays. */}
         <div className="relative lg:col-span-5">
           <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[25rem] lg:ml-auto lg:max-w-none">
             <div
               aria-hidden="true"
-              data-parallax="0.04"
-              className="absolute -inset-2.5 rounded-[28px] border border-gold/55 sm:-inset-4 sm:rounded-[30px]"
-            />
-            <div
-              aria-hidden="true"
               className="absolute -inset-2.5 translate-x-2 translate-y-2 rounded-[28px] border border-line sm:-inset-4 sm:translate-x-4 sm:translate-y-4 sm:rounded-[30px]"
             />
-            <figure
-              data-parallax="-0.06"
-              className="photo-frame relative aspect-[4/5] overflow-hidden rounded-[22px] bg-surface shadow-[var(--shadow-card)]"
-            >
-              {hasHeadshot ? (
-                <Photo
-                  {...headshot}
-                  priority
-                  sizes="(min-width: 1280px) 440px, (min-width: 1024px) 36vw, (min-width: 640px) 400px, 88vw"
-                  objectPosition="50% 50%"
-                  className="h-full w-full"
-                />
-              ) : (
-                <PhotoPlaceholder />
-              )}
-              <span className="photo-vignette" aria-hidden="true" />
-              <span className="photo-grain" aria-hidden="true" />
-            </figure>
+            <div data-parallax="0.03" className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-2.5 rounded-[28px] border border-gold/55 sm:-inset-4 sm:rounded-[30px]"
+              />
+              <figure className="photo-frame relative aspect-[4/5] overflow-hidden rounded-[22px] bg-surface shadow-[var(--shadow-card)]">
+                {hasHeadshot ? (
+                  <Photo
+                    {...headshot}
+                    priority
+                    fetchPriority="auto"
+                    sizes={HEADSHOT_SIZES}
+                    objectPosition="50% 50%"
+                    className="h-full w-full"
+                  />
+                ) : (
+                  <PhotoPlaceholder />
+                )}
+                <span className="photo-vignette" aria-hidden="true" />
+                <span className="photo-grain" aria-hidden="true" />
+              </figure>
+            </div>
           </div>
         </div>
       </div>

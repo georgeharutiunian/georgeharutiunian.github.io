@@ -105,7 +105,7 @@ export type PipelineStage = {
   /**
    * The number on the travelling deal card for this stage. It ticks up when the
    * stage is reached. Only real figures from my results are used; a stage
-   * without one shows its title instead.
+   * without one shows a dash and its title instead.
    * TODO(George): add a real figure for the Demo stage if you have one.
    */
   stat?: { value: string; label: string };
@@ -731,6 +731,64 @@ export const languages: Language[] = [
 ];
 
 // ── Navigation ──────────────────────────────────────────────────────────────
+
+// ── Section headings: the small label, the heading and the line under it ─────
+
+export const sectionCopy = {
+  results: {
+    eyebrow: "Results · Quota attainment",
+    title: "I beat quota in every AE role, and the results grew each time.",
+    /** Built from quotaResults above, so the numbers always match the bars. */
+    intro: `${quotaResults.map((q) => `${q.attainment}% at ${q.company}`).join(", ")}. Each bar fills to quota, then past it.`,
+  },
+  howISell: {
+    eyebrow: "How I sell · Full-cycle sales",
+    title: "From first cold call to closed-won and expansion.",
+    intro:
+      "I find my own deals, run the whole sales process, and close. Here is how a deal moves through my pipeline, stage by stage.",
+  },
+  deals: {
+    eyebrow: "Deal stories · Closed-won",
+    title: "Four deals, start to finish.",
+    intro: "Context, what I did, and the result. Real accounts, real numbers.",
+  },
+  experience: {
+    eyebrow: "Experience · SDR to AE",
+    title: "From Sales Development Representative to Account Executive.",
+    intro:
+      "Oldest first, so you can see the growth: TCO SDR → Zocdoc SDR → Zocdoc AE → Solicy AE → 10Web AE.",
+  },
+  aiWorkflow: {
+    eyebrow: "AI sales workflow · Claude",
+    title: "My AI-assisted sales workflow.",
+    intro:
+      "Four steps from first research to a clean CRM, with Claude and the tools I sell with every day.",
+  },
+  skills: {
+    eyebrow: "Skills & sales stack",
+    title: "Skills, stack and markets.",
+    intro: "What I do in each part of the sales cycle, the tools I do it with, and who I sell to.",
+    stackLabel: "My sales stack",
+  },
+  video: {
+    eyebrow: "Video intro",
+    title: "Hear it from me.",
+  },
+  education: {
+    eyebrow: "Education · Certifications · Languages",
+    title: "Education, certifications and languages.",
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's talk about your pipeline.",
+    formTitle: "Or send me a message",
+    formPlaceholder: "The role, the team, and what you need in your pipeline.",
+    formSuccess: "Thanks, your message is in my inbox.",
+    formSuccessNote: "I'll reply by email.",
+    /** Shown instead of the form if no Formspree ID is set. */
+    noFormNote: "The fastest way to reach me is email.",
+  },
+} as const;
 
 export const navSections = [
   { id: "results", label: "Results" },

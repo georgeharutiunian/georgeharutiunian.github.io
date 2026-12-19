@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Command } from "cmdk";
 import {
   ArrowUpRight,
@@ -56,6 +56,7 @@ function Item({
 
 export default function CommandMenuDialog({ open, onOpenChange, hasCv, showVideo }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [search, setSearch] = useState("");
   const { setTheme } = useTheme();
 
   useEffect(() => {
@@ -63,6 +64,8 @@ export default function CommandMenuDialog({ open, onOpenChange, hasCv, showVideo
     if (!dialog) return;
     if (open && !dialog.open) {
       dialog.showModal();
+      // The dialog would focus cmdk's list container; typing should go to the search box.
+      dialog.querySelector<HTMLInputElement>("[cmdk-input]")?.focus();
       document.documentElement.classList.add("dialog-open");
     } else if (!open && dialog.open) {
       dialog.close();
@@ -85,6 +88,7 @@ export default function CommandMenuDialog({ open, onOpenChange, hasCv, showVideo
       aria-label="Command menu"
       onClose={() => {
         onOpenChange(false);
+        setSearch("");
         document.documentElement.classList.remove("dialog-open");
       }}
       onClick={(e) => {
@@ -102,10 +106,11 @@ export default function CommandMenuDialog({ open, onOpenChange, hasCv, showVideo
           data-lenis-prevent
         >
           <Command label="Command menu" loop>
-            <div className="flex items-center gap-3 border-b border-line px-4">
+            <div className="flex items-center gap-3 border-b border-line px-4 transition-colors focus-within:border-gold">
               <Search aria-hidden="true" className="size-4 text-gold-text" />
               <Command.Input
-                autoFocus
+                value={search}
+                onValueChange={setSearch}
                 placeholder="Jump to a section or run a command…"
                 className="h-14 w-full bg-transparent text-[1rem] text-text outline-none placeholder:text-muted"
               />

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { cn } from "./cn";
 
 export function SectionHeading({
@@ -20,7 +21,18 @@ export function SectionHeading({
       <p className="flex items-center gap-3 eyebrow">
         <span className="mono-num">{index}</span>
         <span aria-hidden="true" className="h-px w-8 bg-gold" />
-        <span>{eyebrow}</span>
+        {/* Long labels wrap at the "·" separators, never inside a phrase */}
+        <span>
+          {eyebrow.split(" · ").map((part, i, parts) => (
+            <Fragment key={part}>
+              {i > 0 ? " " : null}
+              <span className="whitespace-nowrap">
+                {part}
+                {i < parts.length - 1 ? " ·" : null}
+              </span>
+            </Fragment>
+          ))}
+        </span>
       </p>
       <h2 id={id} className="mt-5 text-h2">
         {title}

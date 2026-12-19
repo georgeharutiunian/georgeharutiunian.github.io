@@ -1,4 +1,4 @@
-import { skillGroups, toolMarqueeRows, tools, type ToolId } from "@/content/profile";
+import { sectionCopy, skillGroups, toolMarqueeRows, tools, type ToolId } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ToolLogo } from "@/components/ui/ToolLogo";
 import { toolLogos } from "@/components/ui/logos";
@@ -33,12 +33,11 @@ function MarqueeRow({
         <ul className="flex" aria-label={label}>
           {items(false)}
         </ul>
-        {/* Three hidden copies so the loop is seamless on wide screens */}
-        {[1, 2, 3].map((n) => (
-          <ul key={n} className="flex" aria-hidden="true" data-clone>
-            {items(true)}
-          </ul>
-        ))}
+        {/* One hidden copy makes a seamless loop on phones and laptops; MarqueeControls
+            adds more on wider screens */}
+        <ul className="flex" aria-hidden="true" data-clone>
+          {items(true)}
+        </ul>
       </div>
     </div>
   );
@@ -51,9 +50,9 @@ export function Skills({ index }: { index: string }) {
         <SectionHeading
           id="skills-title"
           index={index}
-          eyebrow="Skills & sales stack"
-          title="Skills, stack and markets."
-          intro="What I do in each part of the sales cycle, the tools I do it with, and who I sell to."
+          eyebrow={sectionCopy.skills.eyebrow}
+          title={sectionCopy.skills.title}
+          intro={sectionCopy.skills.intro}
         />
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -94,7 +93,7 @@ export function Skills({ index }: { index: string }) {
 
       <div className="mt-16 md:mt-20" id="tool-marquee">
         <div className="container-site mb-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="eyebrow">My sales stack</p>
+          <p className="eyebrow">{sectionCopy.skills.stackLabel}</p>
           <MarqueeControls targetId="tool-marquee" />
         </div>
         <div className="space-y-4 sm:space-y-5">

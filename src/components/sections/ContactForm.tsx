@@ -3,14 +3,14 @@
 import { useId, useState } from "react";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { formspreeEndpoint } from "@/config";
-import { links } from "@/content/profile";
+import { links, sectionCopy } from "@/content/profile";
 import { track } from "@/lib/analytics";
 import { cn } from "@/components/ui/cn";
 
 type Status = "idle" | "sending" | "success" | "error";
 
 const fieldClass =
-  "mt-2 block w-full rounded-xl border border-line-strong bg-bg/60 px-4 py-3 text-[0.975rem] text-text placeholder:text-muted/70 transition-colors focus:border-gold focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold aria-[invalid=true]:border-[#e5848a]";
+  "mt-2 block w-full rounded-xl border border-line-strong bg-bg/60 px-4 py-3 text-[0.975rem] text-text placeholder:text-muted/70 transition-colors focus:border-gold aria-[invalid=true]:border-[#e5848a]";
 
 /** Formspree form (static site: no server code). Hidden if no form ID is configured. */
 export function ContactForm() {
@@ -70,8 +70,8 @@ export function ContactForm() {
     return (
       <div role="status" className="card flex flex-col items-start gap-4 p-7 sm:p-9">
         <CheckCircle2 aria-hidden="true" className="size-8 text-success" />
-        <h3 className="font-display text-2xl">Thanks, your message is in my inbox.</h3>
-        <p className="text-muted">I&apos;ll reply by email.</p>
+        <h3 className="font-display text-2xl">{sectionCopy.contact.formSuccess}</h3>
+        <p className="text-muted">{sectionCopy.contact.formSuccessNote}</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
@@ -90,7 +90,7 @@ export function ContactForm() {
       className="card relative grid gap-5 p-6 sm:grid-cols-2 sm:p-8"
       aria-describedby={status === "error" ? `${id}-error` : undefined}
     >
-      <h3 className="font-display text-[1.45rem] sm:col-span-2">Or send me a message</h3>
+      <h3 className="font-display text-[1.45rem] sm:col-span-2">{sectionCopy.contact.formTitle}</h3>
       <div>
         <label htmlFor={`${id}-name`} className="text-sm font-medium">
           Name{" "}
@@ -151,7 +151,7 @@ export function ContactForm() {
           rows={5}
           aria-invalid={invalid.message || undefined}
           className={cn(fieldClass, "resize-y")}
-          placeholder="The role, the team, and what you need in your pipeline."
+          placeholder={sectionCopy.contact.formPlaceholder}
         />
       </div>
       {/* Honeypot: hidden from people, bots fill it in and Formspree drops the message */}

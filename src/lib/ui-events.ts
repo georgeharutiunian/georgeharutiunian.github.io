@@ -9,9 +9,8 @@ export function openCommandMenu() {
 export const RECRUITER_HASH = "#recruiter";
 
 export function openRecruiterView() {
-  if (window.location.hash === RECRUITER_HASH) {
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-  } else {
-    window.location.hash = RECRUITER_HASH;
-  }
+  // pushState instead of location.hash: a fragment jump would move focus to the page,
+  // and the dialog returns focus to whatever had it when it opened.
+  if (window.location.hash !== RECRUITER_HASH) history.pushState(null, "", RECRUITER_HASH);
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
 }

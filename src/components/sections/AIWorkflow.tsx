@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { aiWorkflow, aiWorkflowCertNote } from "@/content/profile";
+import { aiWorkflow, aiWorkflowCertNote, sectionCopy } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TodoBadge } from "@/components/ui/TodoBadge";
 import { ToolLogo } from "@/components/ui/ToolLogo";
@@ -11,9 +11,9 @@ export function AIWorkflow({ index }: { index: string }) {
         <SectionHeading
           id="ai-title"
           index={index}
-          eyebrow="AI sales workflow · Claude"
-          title="My AI-assisted sales workflow."
-          intro="Four steps from first research to a clean CRM, with Claude and the tools I sell with every day."
+          eyebrow={sectionCopy.aiWorkflow.eyebrow}
+          title={sectionCopy.aiWorkflow.title}
+          intro={sectionCopy.aiWorkflow.intro}
         />
 
         <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">

@@ -1,4 +1,4 @@
-import { dealStories } from "@/content/profile";
+import { dealStories, sectionCopy } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/motion/TiltCard";
 
@@ -9,9 +9,9 @@ export function Deals({ index }: { index: string }) {
         <SectionHeading
           id="deals-title"
           index={index}
-          eyebrow="Deal stories · Closed-won"
-          title="Four deals, start to finish."
-          intro="Context, what I did, and the result. Real accounts, real numbers."
+          eyebrow={sectionCopy.deals.eyebrow}
+          title={sectionCopy.deals.title}
+          intro={sectionCopy.deals.intro}
         />
       </div>
       {/* Mobile: horizontal snap carousel. Desktop: 2 × 2 grid. */}
@@ -50,8 +50,8 @@ export function Deals({ index }: { index: string }) {
                     ["Result", deal.result],
                   ] as const
                 ).map(([term, text]) => (
-                  <div key={term} className="grid gap-1 sm:grid-cols-[6.5rem_1fr] sm:gap-4">
-                    <dt className="font-mono text-[0.6875rem] tracking-[0.14em] text-gold-text uppercase sm:pt-1">
+                  <div key={term} className="grid gap-1 lg:grid-cols-[6.5rem_1fr] lg:gap-4">
+                    <dt className="font-mono text-[0.6875rem] tracking-[0.14em] text-gold-text uppercase lg:pt-1">
                       {term}
                     </dt>
                     <dd className={term === "Result" ? "text-text" : "text-muted"}>{text}</dd>

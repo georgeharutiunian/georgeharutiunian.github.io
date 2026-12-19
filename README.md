@@ -9,7 +9,7 @@ Motion. It deploys to GitHub Pages through GitHub Actions on every push to `main
 
 ## How to edit content and redeploy
 
-1. Open `src/content/profile.ts` on GitHub (or locally). All text, numbers, links and dates live there.
+1. Open `src/content/profile.ts` on GitHub (or locally). All text, numbers, links, dates and section headings live there.
 2. Edit the text you need, keeping the same structure (quotes, commas, brackets).
 3. To swap files, replace `public/George-Harutyunyan-CV.pdf` or `public/images/george-headshot.jpg` (then run `npm run images`).
 4. Commit to a branch and open a pull request; check the build passes.

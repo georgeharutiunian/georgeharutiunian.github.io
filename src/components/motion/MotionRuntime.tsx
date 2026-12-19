@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { isMotionActive, subscribeMotion } from "@/lib/motion-pref";
+import { initScrollMotion } from "./scroll-lite";
 
 type IdleWindow = Window & {
   __ghMotion?: boolean;
@@ -9,41 +10,55 @@ type IdleWindow = Window & {
   cancelIdleCallback?: (id: number) => void;
 };
 
+/** Screens that get Lenis and the pinned pipeline story (GSAP's own chunk). */
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
 /**
- * Loads the scroll-motion runtime (GSAP, ScrollTrigger, Lenis) after first paint,
- * in its own chunk, and only when motion is allowed. Tears it down when the
- * visitor turns on reduced motion, and brings it back when they turn it off.
+ * Starts scroll motion after first paint, only when motion is allowed:
+ * - everywhere: reveals, quota bars, timeline and parallax (./scroll-lite, no library);
+ * - desktop-size screens: GSAP, ScrollTrigger and Lenis, lazily, in their own chunk.
+ * Tears everything down when the visitor turns on reduced motion, and brings it
+ * back when they turn it off.
  */
 export function MotionRuntime() {
   useEffect(() => {
     const win = window as IdleWindow;
     const root = document.documentElement;
+    const desktop = window.matchMedia(DESKTOP_QUERY);
     win.__ghMotion = true; // tells the boot script's safety net that JS is running
 
-    let cleanup: (() => void) | undefined;
+    let stopLite: (() => void) | undefined;
+    let stopDesktop: (() => void) | undefined;
     let loading = false;
 
-    // Safety net: if the runtime chunk can't load, show every final state.
+    // Safety net: if motion never started, show every final state.
     const fallback = window.setTimeout(() => {
-      if (!cleanup) root.classList.remove("motion");
+      if (!stopLite) root.classList.remove("motion");
     }, 6000);
 
-    const start = () => {
-      if (cleanup || loading || !isMotionActive()) return;
+    const loadDesktop = () => {
+      if (stopDesktop || loading || !desktop.matches || !isMotionActive()) return;
       loading = true;
       import("./runtime")
         .then(({ initMotion }) => {
           loading = false;
-          if (!cleanup && isMotionActive()) cleanup = initMotion();
+          if (!stopDesktop && isMotionActive()) stopDesktop = initMotion();
         })
         .catch(() => {
+          // Native scrolling and the stepper layout still work without it.
           loading = false;
-          root.classList.remove("motion");
         });
     };
+    const start = () => {
+      if (!isMotionActive()) return;
+      stopLite ??= initScrollMotion();
+      loadDesktop();
+    };
     const stop = () => {
-      cleanup?.();
-      cleanup = undefined;
+      stopDesktop?.();
+      stopDesktop = undefined;
+      stopLite?.();
+      stopLite = undefined;
     };
 
     let idleId = 0;
@@ -54,11 +69,13 @@ export function MotionRuntime() {
     });
 
     const unsubscribe = subscribeMotion(() => (isMotionActive() ? start() : stop()));
+    desktop.addEventListener("change", loadDesktop);
     return () => {
       cancelAnimationFrame(raf);
       if (win.cancelIdleCallback) win.cancelIdleCallback(idleId);
       else window.clearTimeout(idleId);
       window.clearTimeout(fallback);
+      desktop.removeEventListener("change", loadDesktop);
       unsubscribe();
       stop();
     };

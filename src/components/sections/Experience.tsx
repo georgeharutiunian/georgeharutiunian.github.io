@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { experience, experienceNote, tools } from "@/content/profile";
+import { experience, experienceNote, sectionCopy, tools } from "@/content/profile";
 import { EmployerLogo } from "@/components/ui/EmployerLogo";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ToolLogo } from "@/components/ui/ToolLogo";
@@ -17,9 +17,9 @@ export function Experience({ index }: { index: string }) {
         <SectionHeading
           id="experience-title"
           index={index}
-          eyebrow="Experience · SDR to AE"
-          title="From Sales Development Representative to Account Executive."
-          intro="Oldest first, so you can see the growth: TCO SDR → Zocdoc SDR → Zocdoc AE → Solicy AE → 10Web AE."
+          eyebrow={sectionCopy.experience.eyebrow}
+          title={sectionCopy.experience.title}
+          intro={sectionCopy.experience.intro}
         />
 
         <div className="timeline relative" data-timeline>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
 import { goatcounterEndpoint, siteConfig } from "@/config";
@@ -8,26 +8,32 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { MotionRuntime } from "@/components/motion/MotionRuntime";
 import { AnalyticsEvents } from "@/components/site/AnalyticsEvents";
 import { InPageLinks } from "@/components/site/InPageLinks";
+import { DialogFocusTrap } from "@/components/site/DialogFocusTrap";
 import { Toaster } from "@/components/ui/Toaster";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  subsets: ["latin"],
+// Self-hosted, trimmed Latin subsets of Fraunces, Inter and JetBrains Mono (SIL OFL 1.1).
+// Fraunces keeps optical size and weight; its SOFT axis is fixed at 50 ("slightly soft").
+// How they were made: src/app/fonts/README.md.
+const fraunces = localFont({
+  src: [{ path: "./fonts/fraunces-latin.woff2", weight: "300 700", style: "normal" }],
   variable: "--font-fraunces",
-  axes: ["opsz", "SOFT"],
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: [{ path: "./fonts/inter-latin.woff2", weight: "100 900", style: "normal" }],
   variable: "--font-inter",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
+const jetbrains = localFont({
+  src: [{ path: "./fonts/jetbrains-mono-latin.woff2", weight: "100 800", style: "normal" }],
   variable: "--font-jetbrains",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 const title = "George Harutyunyan | Full-Cycle Account Executive · AI & SaaS Sales";
@@ -152,6 +158,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </ThemeProvider>
         <AnalyticsEvents />
         <InPageLinks />
+        <DialogFocusTrap />
         <MotionRuntime />
         <script
           type="application/ld+json"
@@ -164,7 +171,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             id="goatcounter"
             data-goatcounter={goatcounterEndpoint}
             src="https://gc.zgo.at/count.js"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
           />
         ) : null}
       </body>

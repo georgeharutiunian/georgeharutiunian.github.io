@@ -1,4 +1,4 @@
-import { videoUrl } from "@/content/profile";
+import { identity, sectionCopy, videoUrl } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VideoEmbed } from "./VideoEmbed";
 
@@ -33,11 +33,11 @@ export function Video({ index }: { index: string }) {
         <SectionHeading
           id="video-title"
           index={index}
-          eyebrow="Video intro"
-          title="Hear it from me."
+          eyebrow={sectionCopy.video.eyebrow}
+          title={sectionCopy.video.title}
         />
         <div data-reveal className="card overflow-hidden p-2">
-          <VideoEmbed src={embed} title="Video intro from George Harutyunyan" />
+          <VideoEmbed src={embed} title={`Video intro from ${identity.name}`} />
         </div>
       </div>
     </section>

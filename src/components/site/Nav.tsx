@@ -110,13 +110,13 @@ export function Nav({ hasCv, showVideo }: { hasCv: boolean; showVideo: boolean }
         <a
           href="#top"
           onClick={go("top")}
-          aria-label={`${identity.name}, back to top`}
           className={cn(
             "grid size-10 shrink-0 place-items-center rounded-full border border-gold/70 font-display text-[0.95rem] font-semibold tracking-tight text-gold-text transition-transform duration-500",
             scrolled && "scale-90",
           )}
         >
           {identity.initials}
+          <span className="sr-only">: {identity.name}, back to top</span>
         </a>
 
         <ul className="ml-4 hidden items-center gap-1 lg:flex">
@@ -148,12 +148,20 @@ export function Nav({ hasCv, showVideo }: { hasCv: boolean; showVideo: boolean }
             type="button"
             onClick={openCommandMenu}
             className="hidden h-10 items-center gap-2 rounded-full border border-line px-3 text-[0.8125rem] text-muted transition-colors hover:border-gold hover:text-text md:inline-flex"
-            aria-label="Open command menu"
             aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
           >
             <Search aria-hidden="true" className="size-4" strokeWidth={1.8} />
+            <span className="sr-only">Open command menu, </span>
             <kbd className="flex items-center gap-0.5 font-mono text-[0.75rem]">
-              {isMac ? <Command aria-hidden="true" className="size-3" /> : "Ctrl "}K
+              {isMac ? (
+                <>
+                  <Command aria-hidden="true" className="size-3" />
+                  <span className="sr-only">Command </span>
+                </>
+              ) : (
+                "Ctrl "
+              )}
+              K
             </kbd>
           </button>
           <button
