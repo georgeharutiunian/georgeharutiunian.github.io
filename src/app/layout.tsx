@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { ThemeProvider } from "next-themes";
-import { goatcounterEndpoint, siteConfig } from "@/config";
+import { goatcounterEndpoint, iconUrl, siteConfig } from "@/config";
 import { education, headshot, identity, languages, links, skillGroups } from "@/content/profile";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { MotionRuntime } from "@/components/motion/MotionRuntime";
@@ -69,10 +69,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: iconUrl("favicon.ico"), sizes: "16x16 32x32 48x48" },
+      { url: iconUrl("icon-192.png"), sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: iconUrl("apple-touch-icon.png"), sizes: "180x180", type: "image/png" }],
   },
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false, email: false, address: false },

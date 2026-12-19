@@ -4,6 +4,7 @@
  *   favicon.ico (16/32/48), apple-touch-icon.png (180), icon-192.png, icon-512.png,
  *   icon-maskable-512.png
  * 16 and 32 px use portrait-small.svg (bolder, fewer details); bigger sizes use portrait.svg.
+ * Then bump `iconVersion` in src/config.ts, or browsers keep showing their saved old icons.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
