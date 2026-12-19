@@ -92,6 +92,11 @@
   /* Fluid type scale */
   --text-display: clamp(3.25rem, 1.6rem + 7.2vw, 8rem);
   --text-display--line-height: 0.95;
+  /* Hero name: about 25% under the old display size */
+  --text-name: clamp(2.5rem, 1.2rem + 5.4vw, 6rem);
+  --text-name--line-height: 1.02;
+  --text-between: clamp(2.6rem, 0.9rem + 6.3vw, 6rem);
+  --text-between--line-height: 1.02;
   --text-h2: clamp(2.25rem, 1.5rem + 3vw, 4rem);
   --text-h2--line-height: 1.04;
   --text-h3: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
@@ -555,6 +560,101 @@ html.lenis body {
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+/* Hero name and photo: transform-only intro, so nothing is hidden or clipped */
+.intro .intro-rise {
+  animation: intro-rise 1s var(--ease-expo) both;
+  animation-delay: var(--intro-delay, 0.05s);
+}
+.intro .intro-photo {
+  animation: intro-photo 1.1s var(--ease-expo) 0.1s both;
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(0.28em);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes intro-photo {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ─── Hero layouts ────────────────────────────────────────────────────────── */
+
+/* Cover: photo in the middle, headline numbers as cover lines on both sides */
+.cover-stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .cover-stage {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 4rem;
+  }
+}
+.cover-col {
+  flex-direction: column;
+  gap: 2.75rem;
+}
+.cover-line {
+  position: relative;
+}
+.cover-line::after {
+  content: "";
+  position: absolute;
+  top: 0.85rem;
+  width: 2rem;
+  height: 1px;
+  background: color-mix(in srgb, var(--gold) 60%, transparent);
+}
+.cover-line.items-end::after {
+  right: -2.75rem;
+}
+.cover-line.items-start::after {
+  left: -2.75rem;
+}
+
+/* Record: a ruled fact list */
+.record {
+  max-width: 44rem;
+  border-top: 1px solid var(--border);
+}
+.record-row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.record-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.record-row dd {
+  font-size: 0.975rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+@media (max-width: 479px) {
+  .record-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
   }
 }
 

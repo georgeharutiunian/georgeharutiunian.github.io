@@ -23,7 +23,7 @@ if (!existsSync(pub("images/george-headshot-crop.webp"))) {
   warn(
     existsSync(pub("images/george-headshot.jpg"))
       ? "Cropped headshot missing. Run `npm run images` to create it."
-      : 'Headshot not found (public/images/george-headshot.jpg). The site shows a plain placeholder.',
+      : "Headshot not found (public/images/george-headshot.jpg). The site shows a plain placeholder.",
   );
 }
 if (!existsSync(pub("images/george-headshot-crop-og.jpg"))) {

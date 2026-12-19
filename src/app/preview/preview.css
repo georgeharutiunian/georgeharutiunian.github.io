@@ -1,0 +1,7 @@
+/* Preview only: re-point the site's font stacks at the pairing on this page. */
+.pv {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-sans);
+}
