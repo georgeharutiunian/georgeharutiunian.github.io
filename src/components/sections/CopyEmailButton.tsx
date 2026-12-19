@@ -5,7 +5,13 @@ import { links } from "@/content/profile";
 import { copyEmail } from "@/lib/clipboard";
 import { cn } from "@/components/ui/cn";
 
-export function CopyEmailButton({ className, label = "Copy email" }: { className?: string; label?: string }) {
+export function CopyEmailButton({
+  className,
+  label = "Copy email",
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
     <button
       type="button"

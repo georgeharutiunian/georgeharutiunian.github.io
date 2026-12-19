@@ -8,7 +8,11 @@ const VISIBLE_BULLETS = 3;
 
 export function Experience({ index }: { index: string }) {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="section-pad relative z-10">
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="relative z-10 section-pad"
+    >
       <div className="container-site">
         <SectionHeading
           id="experience-title"
@@ -26,7 +30,15 @@ export function Experience({ index }: { index: string }) {
             preserveAspectRatio="none"
             viewBox="0 0 2 100"
           >
-            <line x1="1" y1="0" x2="1" y2="100" stroke="var(--border-strong)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+            <line
+              x1="1"
+              y1="0"
+              x2="1"
+              y2="100"
+              stroke="var(--border-strong)"
+              strokeWidth="2"
+              vectorEffect="non-scaling-stroke"
+            />
             <line
               x1="1"
               y1="0"
@@ -79,7 +91,11 @@ export function Experience({ index }: { index: string }) {
                             </div>
                             <p className="font-mono text-[0.8125rem] whitespace-nowrap text-gold-text">
                               <time dateTime={role.startISO}>{role.start}</time> –{" "}
-                              {role.endISO ? <time dateTime={role.endISO}>{role.end}</time> : role.end}
+                              {role.endISO ? (
+                                <time dateTime={role.endISO}>{role.end}</time>
+                              ) : (
+                                role.end
+                              )}
                             </p>
                           </div>
                           <p className="mt-3 text-sm text-muted">
@@ -87,13 +103,18 @@ export function Experience({ index }: { index: string }) {
                           </p>
                           {role.quota ? (
                             <p className="mt-4 inline-flex flex-wrap items-baseline gap-2 rounded-lg border border-line bg-surface-2/50 px-3 py-2 text-sm">
-                              <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-gold-text uppercase">Quota</span>
+                              <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-gold-text uppercase">
+                                Quota
+                              </span>
                               <span>{role.quota}</span>
                             </p>
                           ) : null}
                           <ul className="mt-5 space-y-2.5 text-[0.975rem] leading-relaxed">
                             {shown.map((b) => (
-                              <li key={b} className="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-gold">
+                              <li
+                                key={b}
+                                className="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-gold"
+                              >
                                 {b}
                               </li>
                             ))}
@@ -103,11 +124,17 @@ export function Experience({ index }: { index: string }) {
                               <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full py-1 text-sm font-medium text-gold-text [&::-webkit-details-marker]:hidden">
                                 <span className="group-open:hidden">Show {hidden.length} more</span>
                                 <span className="hidden group-open:inline">Show less</span>
-                                <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
+                                <ChevronDown
+                                  aria-hidden="true"
+                                  className="size-4 transition-transform group-open:rotate-180"
+                                />
                               </summary>
                               <ul className="mt-2.5 space-y-2.5 text-[0.975rem] leading-relaxed">
                                 {hidden.map((b) => (
-                                  <li key={b} className="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-gold">
+                                  <li
+                                    key={b}
+                                    className="relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-px before:w-2.5 before:bg-gold"
+                                  >
                                     {b}
                                   </li>
                                 ))}
@@ -116,7 +143,10 @@ export function Experience({ index }: { index: string }) {
                           ) : null}
                           {role === company.roles[company.roles.length - 1] ? (
                             <div className="mt-6 border-t border-line pt-5">
-                              <ul className="flex flex-wrap gap-2" aria-label={`Stack at ${company.name}`}>
+                              <ul
+                                className="flex flex-wrap gap-2"
+                                aria-label={`Stack at ${company.name}`}
+                              >
                                 {company.stack.map((t) => (
                                   <li key={t} className="logo-host chip" title={tools[t].name}>
                                     <ToolLogo id={t} size="xs" />
@@ -133,7 +163,10 @@ export function Experience({ index }: { index: string }) {
               </li>
             ))}
           </ol>
-          <p data-reveal className="mt-14 max-w-2xl pl-12 text-sm leading-relaxed text-muted md:pl-20">
+          <p
+            data-reveal
+            className="mt-14 max-w-2xl pl-12 text-sm leading-relaxed text-muted md:pl-20"
+          >
             {experienceNote}
           </p>
         </div>

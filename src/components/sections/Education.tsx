@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Education({ index }: { index: string }) {
   return (
-    <section id="education" aria-labelledby="education-title" className="section-pad relative z-10">
+    <section id="education" aria-labelledby="education-title" className="relative z-10 section-pad">
       <div className="container-site">
         <SectionHeading
           id="education-title"
@@ -14,7 +14,7 @@ export function Education({ index }: { index: string }) {
         />
         <div className="grid gap-4 lg:grid-cols-3">
           <div data-reveal className="card card-hairline p-6 sm:p-7">
-            <h3 className="eyebrow flex items-center gap-2">
+            <h3 className="flex items-center gap-2 eyebrow">
               <GraduationCap aria-hidden="true" className="size-4" /> Education
             </h3>
             <ul className="mt-6 space-y-6">
@@ -34,7 +34,7 @@ export function Education({ index }: { index: string }) {
           </div>
 
           <div data-reveal className="card card-hairline p-6 sm:p-7">
-            <h3 className="eyebrow flex items-center gap-2">
+            <h3 className="flex items-center gap-2 eyebrow">
               <Award aria-hidden="true" className="size-4" /> Certifications
             </h3>
             <ul className="mt-6 space-y-5">
@@ -45,14 +45,21 @@ export function Education({ index }: { index: string }) {
                     <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-gold" />
                     <div>
                       {c.credentialUrl ? (
-                        <a href={c.credentialUrl} target="_blank" rel="noopener noreferrer" className="link-sweep font-medium">
+                        <a
+                          href={c.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-sweep font-medium"
+                        >
                           {c.name}
                           <span className="sr-only"> (credential, opens in a new tab)</span>
                         </a>
                       ) : (
                         <p className="font-medium">{c.name}</p>
                       )}
-                      {meta ? <p className="mt-0.5 font-mono text-[0.75rem] text-muted">{meta}</p> : null}
+                      {meta ? (
+                        <p className="mt-0.5 font-mono text-[0.75rem] text-muted">{meta}</p>
+                      ) : null}
                     </div>
                   </li>
                 );
@@ -61,12 +68,15 @@ export function Education({ index }: { index: string }) {
           </div>
 
           <div data-reveal className="card card-hairline p-6 sm:p-7">
-            <h3 className="eyebrow flex items-center gap-2">
+            <h3 className="flex items-center gap-2 eyebrow">
               <LanguagesIcon aria-hidden="true" className="size-4" /> Languages
             </h3>
             <ul className="mt-6 space-y-5">
               {languages.map((l) => (
-                <li key={l.name} className="flex items-baseline justify-between gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
+                <li
+                  key={l.name}
+                  className="flex items-baseline justify-between gap-4 border-b border-line pb-4 last:border-0 last:pb-0"
+                >
                   <span className="font-display text-lg">{l.name}</span>
                   <span className="text-right text-sm text-muted">{l.level}</span>
                 </li>

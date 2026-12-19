@@ -51,9 +51,14 @@ export function ContactForm() {
         track("form-submit");
         form.reset();
       } else {
-        const body = (await res.json().catch(() => null)) as { errors?: { message: string }[] } | null;
+        const body = (await res.json().catch(() => null)) as {
+          errors?: { message: string }[];
+        } | null;
         setStatus("error");
-        setError(body?.errors?.map((x) => x.message).join(" ") || "Something went wrong on the form service.");
+        setError(
+          body?.errors?.map((x) => x.message).join(" ") ||
+            "Something went wrong on the form service.",
+        );
       }
     } catch {
       setStatus("error");
@@ -67,7 +72,11 @@ export function ContactForm() {
         <CheckCircle2 aria-hidden="true" className="size-8 text-success" />
         <h3 className="font-display text-2xl">Thanks, your message is in my inbox.</h3>
         <p className="text-muted">I&apos;ll reply by email.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="link-sweep text-sm font-medium text-gold-text">
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="link-sweep text-sm font-medium text-gold-text"
+        >
           Send another message
         </button>
       </div>
@@ -84,25 +93,56 @@ export function ContactForm() {
       <h3 className="font-display text-[1.45rem] sm:col-span-2">Or send me a message</h3>
       <div>
         <label htmlFor={`${id}-name`} className="text-sm font-medium">
-          Name <span aria-hidden="true" className="text-gold-text">*</span>
+          Name{" "}
+          <span aria-hidden="true" className="text-gold-text">
+            *
+          </span>
         </label>
-        <input id={`${id}-name`} name="name" type="text" required autoComplete="name" aria-invalid={invalid.name || undefined} className={fieldClass} />
+        <input
+          id={`${id}-name`}
+          name="name"
+          type="text"
+          required
+          autoComplete="name"
+          aria-invalid={invalid.name || undefined}
+          className={fieldClass}
+        />
       </div>
       <div>
         <label htmlFor={`${id}-email`} className="text-sm font-medium">
-          Work email <span aria-hidden="true" className="text-gold-text">*</span>
+          Work email{" "}
+          <span aria-hidden="true" className="text-gold-text">
+            *
+          </span>
         </label>
-        <input id={`${id}-email`} name="email" type="email" required autoComplete="email" aria-invalid={invalid.email || undefined} className={fieldClass} />
+        <input
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          aria-invalid={invalid.email || undefined}
+          className={fieldClass}
+        />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={`${id}-company`} className="text-sm font-medium">
           Company <span className="font-normal text-muted">(optional)</span>
         </label>
-        <input id={`${id}-company`} name="company" type="text" autoComplete="organization" className={fieldClass} />
+        <input
+          id={`${id}-company`}
+          name="company"
+          type="text"
+          autoComplete="organization"
+          className={fieldClass}
+        />
       </div>
       <div className="sm:col-span-2">
         <label htmlFor={`${id}-message`} className="text-sm font-medium">
-          Message <span aria-hidden="true" className="text-gold-text">*</span>
+          Message{" "}
+          <span aria-hidden="true" className="text-gold-text">
+            *
+          </span>
         </label>
         <textarea
           id={`${id}-message`}
@@ -123,9 +163,16 @@ export function ContactForm() {
 
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[0.8125rem] text-muted">
-          <span aria-hidden="true" className="text-gold-text">*</span> Required
+          <span aria-hidden="true" className="text-gold-text">
+            *
+          </span>{" "}
+          Required
         </p>
-        <button type="submit" disabled={status === "sending"} className="btn btn-primary disabled:opacity-70">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="btn btn-primary disabled:opacity-70"
+        >
           {status === "sending" ? (
             <>
               <Loader2 aria-hidden="true" className="size-4 animate-spin" /> Sending…
@@ -139,11 +186,17 @@ export function ContactForm() {
       </div>
       <div aria-live="assertive" className="sm:col-span-2">
         {status === "error" ? (
-          <p id={`${id}-error`} className="flex items-start gap-2 rounded-xl border border-[#e5848a]/50 bg-[#e5848a]/10 px-4 py-3 text-sm text-text">
+          <p
+            id={`${id}-error`}
+            className="flex items-start gap-2 rounded-xl border border-[#e5848a]/50 bg-[#e5848a]/10 px-4 py-3 text-sm text-text"
+          >
             <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#e5848a]" />
             <span>
               {error} You can also email me at{" "}
-              <a href={`mailto:${links.email}`} className="font-medium underline underline-offset-2">
+              <a
+                href={`mailto:${links.email}`}
+                className="font-medium underline underline-offset-2"
+              >
                 {links.email}
               </a>
               .

@@ -105,7 +105,9 @@ async function processPhoto(photo) {
       .jpeg({ quality: 86, mozjpeg: true })
       .toFile(path.join(IMG, `${photo.out}-og.jpg`));
   }
-  console.log(`[images] ${photo.src} → ${photo.out} (${photo.widths.filter((w) => w <= full).join(", ")}px)`);
+  console.log(
+    `[images] ${photo.src} → ${photo.out} (${photo.widths.filter((w) => w <= full).join(", ")}px)`,
+  );
 }
 
 await mkdir(IMG, { recursive: true });

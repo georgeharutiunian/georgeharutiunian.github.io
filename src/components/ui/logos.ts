@@ -87,7 +87,7 @@ export const toolLogos: Record<ToolId, LogoAsset> = {
     color: "/logos/tools/zoominfo-light.svg",
     ratio: 236 / 64,
     label: false,
-    scale: 1,
+    scale: 1.15,
   },
   brevo: { kind: "si", path: siBrevo.path, hex: siBrevo.hex, label: true },
   claude: { kind: "si", path: siClaude.path, hex: siClaude.hex, label: true },

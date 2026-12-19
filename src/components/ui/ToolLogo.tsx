@@ -35,8 +35,10 @@ export function ToolLogo({
 }) {
   const asset = toolLogos[id];
   const name = tools[id].name;
-  const h = Math.round(HEIGHT[size] * (asset.scale ?? 1));
   const label = showLabel ?? asset.label;
+  // Wordmarks without a text label get a little more height at chip size.
+  const boost = asset.kind === "file" && !asset.label && size === "xs" ? 1.25 : 1;
+  const h = Math.round(HEIGHT[size] * (asset.scale ?? 1) * boost);
 
   let mark: React.ReactNode;
   if (asset.kind === "si") {
@@ -80,7 +82,10 @@ export function ToolLogo({
     <span className={cn("inline-flex items-center gap-2", className)}>
       {mark}
       {label ? (
-        <span className={cn("logo-label font-medium tracking-tight", LABEL[size])} aria-hidden={decorative || undefined}>
+        <span
+          className={cn("logo-label font-medium tracking-tight", LABEL[size])}
+          aria-hidden={decorative || undefined}
+        >
           {name}
         </span>
       ) : decorative ? null : (

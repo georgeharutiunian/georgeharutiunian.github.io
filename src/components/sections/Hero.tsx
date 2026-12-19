@@ -76,7 +76,10 @@ export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: bool
             </a>
           </div>
 
-          <p className="intro-fade mt-7 flex items-center gap-2 text-sm text-muted" style={{ "--intro-delay": "0.65s" } as React.CSSProperties}>
+          <p
+            className="intro-fade mt-7 flex items-center gap-2 text-sm text-muted"
+            style={{ "--intro-delay": "0.65s" } as React.CSSProperties}
+          >
             <MapPin aria-hidden="true" className="size-4 text-gold-text" />
             {identity.location}
           </p>
@@ -88,11 +91,11 @@ export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: bool
             <div
               aria-hidden="true"
               data-parallax="0.04"
-              className="absolute -inset-3 rounded-[30px] border border-gold/55 sm:-inset-4"
+              className="absolute -inset-2.5 rounded-[28px] border border-gold/55 sm:-inset-4 sm:rounded-[30px]"
             />
             <div
               aria-hidden="true"
-              className="absolute -inset-3 translate-x-3 translate-y-3 rounded-[30px] border border-line sm:-inset-4 sm:translate-x-4 sm:translate-y-4"
+              className="absolute -inset-2.5 translate-x-2 translate-y-2 rounded-[28px] border border-line sm:-inset-4 sm:translate-x-4 sm:translate-y-4 sm:rounded-[30px]"
             />
             <figure
               data-parallax="-0.06"
@@ -117,17 +120,18 @@ export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: bool
       </div>
 
       {/* Headline metrics */}
-      <div className="container-site relative z-10 mt-16 md:mt-24">
-        <dl className="intro-fade grid grid-cols-2 border-y border-line lg:grid-cols-4" style={{ "--intro-delay": "0.5s" } as React.CSSProperties}>
+      <div className="relative z-10 container-site mt-16 md:mt-24">
+        <dl
+          className="intro-fade grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-3 lg:grid-cols-5"
+          style={{ "--intro-delay": "0.5s" } as React.CSSProperties}
+        >
           {heroMetrics.map((metric, i) => (
             <div
               key={metric.id}
               className={[
-                "flex flex-col gap-2 px-1 py-7 sm:px-5 md:py-9",
-                i % 2 === 1 ? "border-l border-line pl-4 sm:pl-6" : "",
-                i >= 2 ? "border-t border-line lg:border-t-0" : "",
-                i === 2 ? "lg:border-l lg:pl-6" : "",
-                i === 0 ? "col-span-2 sm:col-span-1 lg:col-span-1" : "",
+                "flex flex-col gap-2 bg-bg px-4 py-7 sm:px-5 md:py-9",
+                i === 0 ? "col-span-2 sm:col-span-3 lg:col-span-2" : "",
+                i === heroMetrics.length - 1 ? "col-span-2 sm:col-span-1" : "",
               ].join(" ")}
             >
               <dt className="order-2 text-sm leading-snug text-muted">
@@ -138,7 +142,7 @@ export function Hero({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeadshot: bool
                   </span>
                 ) : null}
               </dt>
-              <dd className="order-1 font-mono text-[clamp(1.55rem,1.1rem+1.7vw,2.55rem)] leading-none font-medium tracking-tight text-gold-text">
+              <dd className="order-1 font-mono text-[clamp(1.6rem,1.05rem+1.45vw,2.3rem)] leading-none font-medium tracking-tight text-gold-text">
                 <Counter parts={metric.parts} separator={metric.separator} delay={i * 90} />
               </dd>
             </div>

@@ -6,7 +6,7 @@ import { ToolLogo } from "@/components/ui/ToolLogo";
 
 export function AIWorkflow({ index }: { index: string }) {
   return (
-    <section id="ai-workflow" aria-labelledby="ai-title" className="section-pad relative z-10">
+    <section id="ai-workflow" aria-labelledby="ai-title" className="relative z-10 section-pad">
       <div className="container-site">
         <SectionHeading
           id="ai-title"
@@ -16,9 +16,9 @@ export function AIWorkflow({ index }: { index: string }) {
           intro="Four steps from first research to a clean CRM, with Claude and the tools I sell with every day."
         />
 
-        <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
+        <ol className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {aiWorkflow.map((step, i) => (
-            <li key={step.id} data-reveal className="relative flex lg:pr-6">
+            <li key={step.id} data-reveal className="relative flex">
               <div className="card card-hairline flex w-full flex-col p-6">
                 <div className="flex items-center justify-between">
                   <span className="grid size-10 place-items-center rounded-full border border-gold/60 font-mono text-[0.8125rem] text-gold-text">
@@ -39,7 +39,7 @@ export function AIWorkflow({ index }: { index: string }) {
               {i < aiWorkflow.length - 1 ? (
                 <span
                   aria-hidden="true"
-                  className="absolute top-1/2 -right-[3px] z-10 hidden size-7 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg text-gold-text lg:grid"
+                  className="absolute top-1/2 -right-[26px] z-10 hidden size-7 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg text-gold-text lg:grid"
                 >
                   <ArrowRight className="size-3.5" />
                 </span>
@@ -48,7 +48,10 @@ export function AIWorkflow({ index }: { index: string }) {
           ))}
         </ol>
 
-        <p data-reveal className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.95rem] text-muted">
+        <p
+          data-reveal
+          className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.95rem] text-muted"
+        >
           <span className="inline-block h-px w-8 bg-gold" aria-hidden="true" />
           {aiWorkflowCertNote}
           <a href="#education" className="link-sweep font-medium text-gold-text">

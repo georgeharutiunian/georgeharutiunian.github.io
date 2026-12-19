@@ -13,8 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "images": "node scripts/process-images.mjs",
-    "og": "node scripts/generate-og.mjs",
-    "factcheck": "node scripts/fact-check.mjs"
+    "factcheck": "node --no-warnings scripts/fact-check.mjs",
+    "icons": "node scripts/generate-icons.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

@@ -7,7 +7,13 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { ContactForm } from "./ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 
-export function Contact({ index, hasSecondaryPhoto }: { index: string; hasSecondaryPhoto: boolean }) {
+export function Contact({
+  index,
+  hasSecondaryPhoto,
+}: {
+  index: string;
+  hasSecondaryPhoto: boolean;
+}) {
   const channels = [
     {
       href: links.tel,
@@ -39,16 +45,24 @@ export function Contact({ index, hasSecondaryPhoto }: { index: string; hasSecond
     },
   ];
   return (
-    <section id="contact" aria-labelledby="contact-title" className="section-pad relative z-10 overflow-hidden">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="relative z-10 overflow-hidden section-pad"
+    >
       <div className="container-site">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <p className="eyebrow flex items-center gap-3" data-reveal>
+            <p className="flex items-center gap-3 eyebrow" data-reveal>
               <span className="mono-num">{index}</span>
               <span aria-hidden="true" className="h-px w-8 bg-gold" />
               Contact
             </p>
-            <h2 id="contact-title" data-reveal className="mt-5 font-display text-[clamp(2.75rem,1.6rem+4.4vw,5.25rem)] leading-[0.98] tracking-[-0.03em]">
+            <h2
+              id="contact-title"
+              data-reveal
+              className="mt-5 font-display text-[clamp(2.75rem,1.6rem+4.4vw,5.25rem)] leading-[0.98] tracking-[-0.03em]"
+            >
               Let&apos;s talk about your pipeline.
             </h2>
 
@@ -67,12 +81,19 @@ export function Contact({ index, hasSecondaryPhoto }: { index: string; hasSecond
                   </span>
                 </span>
                 <figcaption className="text-[0.975rem] leading-relaxed text-muted">
-                  {identity.availability}.
-                  <span className="mt-1 block font-mono text-[0.75rem] text-gold-text">{identity.timezoneNote}</span>
+                  {identity.openTo}.
+                  <span className="mt-1.5 block font-mono text-[0.75rem] leading-relaxed text-gold-text">
+                    {identity.timezoneNote}
+                  </span>
                 </figcaption>
               </figure>
             ) : (
-              <p data-reveal className="mt-8 text-muted">{identity.availability}.</p>
+              <p data-reveal className="mt-8 text-muted">
+                {identity.openTo}.
+                <span className="mt-1.5 block font-mono text-[0.75rem] text-gold-text">
+                  {identity.timezoneNote}
+                </span>
+              </p>
             )}
 
             <div data-reveal className="mt-10 flex flex-wrap gap-3">
@@ -97,7 +118,11 @@ export function Contact({ index, hasSecondaryPhoto }: { index: string; hasSecond
               </a>
             </p>
 
-            <ul data-reveal className="mt-10 grid gap-3 sm:grid-cols-2" aria-label="Other ways to reach me">
+            <ul
+              data-reveal
+              className="mt-10 grid gap-3 sm:grid-cols-2"
+              aria-label="Other ways to reach me"
+            >
               {channels.map(({ href, label, detail, icon, external }) => (
                 <li key={label}>
                   <a
@@ -110,7 +135,9 @@ export function Contact({ index, hasSecondaryPhoto }: { index: string; hasSecond
                     </span>
                     <span className="min-w-0">
                       <span className="block text-sm font-medium">{label}</span>
-                      <span className="block truncate font-mono text-[0.6875rem] text-muted">{detail}</span>
+                      <span className="block truncate font-mono text-[0.6875rem] text-muted">
+                        {detail}
+                      </span>
                     </span>
                     {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                   </a>

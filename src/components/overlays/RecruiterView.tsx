@@ -90,7 +90,7 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
           className="sheet-panel pointer-events-auto relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-3xl border border-line-strong bg-bg shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)] sm:rounded-3xl"
           data-lenis-prevent
         >
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg/90 px-6 py-3 backdrop-blur no-print sm:px-8">
+          <div className="no-print sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-bg/90 px-6 py-3 backdrop-blur sm:px-8">
             <p className="eyebrow">30-second recruiter view</p>
             <div className="flex items-center gap-2">
               <button
@@ -116,7 +116,13 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
               <span className="photo-frame relative block size-20 shrink-0 overflow-hidden rounded-full border border-gold/60 p-1 sm:size-24">
                 <span className="relative block size-full overflow-hidden rounded-full">
                   {hasHeadshot ? (
-                    <Photo {...headshot} alt={headshot.alt} sizes="96px" className="h-full w-full" objectPosition="50% 45%" />
+                    <Photo
+                      {...headshot}
+                      alt={headshot.alt}
+                      sizes="96px"
+                      className="h-full w-full"
+                      objectPosition="50% 45%"
+                    />
                   ) : (
                     <PhotoPlaceholder />
                   )}
@@ -124,7 +130,10 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
                 </span>
               </span>
               <div>
-                <h2 id="recruiter-title" className="font-display text-[1.9rem] leading-tight sm:text-[2.2rem]">
+                <h2
+                  id="recruiter-title"
+                  className="font-display text-[1.9rem] leading-tight sm:text-[2.2rem]"
+                >
                   {identity.name}
                 </h2>
                 <p className="mt-1 font-display text-lg text-gold-text">{identity.title}</p>
@@ -133,14 +142,19 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
 
             <p className="mt-6 flex items-start gap-2.5 text-[0.95rem]">
               <span className="pulse-dot mt-2" aria-hidden="true" />
-              {identity.availability}
+              {identity.openTo}
             </p>
-            <p className="mt-1.5 pl-[1.125rem] font-mono text-[0.75rem] text-muted">{identity.timezoneNote}</p>
+            <p className="mt-1.5 pl-[1.125rem] font-mono text-[0.75rem] text-muted">
+              {identity.timezoneNote}
+            </p>
 
-            <h3 className="eyebrow mt-8">Headline metrics</h3>
+            <h3 className="mt-8 eyebrow">Headline metrics</h3>
             <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {headlineMetrics.map((m) => (
-                <div key={m.id} className={`rounded-2xl border border-line bg-surface p-4${m.id === "quota" ? " col-span-2" : ""}`}>
+                <div
+                  key={m.id}
+                  className={`rounded-2xl border border-line bg-surface p-4${m.id === "quota" ? "col-span-2" : ""}`}
+                >
                   <dd className="font-mono text-[1.35rem] leading-none font-medium text-gold-text">
                     {formatParts(
                       m.parts,
@@ -150,7 +164,9 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
                   </dd>
                   <dt className="mt-2 text-[0.8125rem] leading-snug text-muted">
                     {m.label}
-                    {m.detail ? <span className="block font-mono text-[0.6875rem]">{m.detail}</span> : null}
+                    {m.detail ? (
+                      <span className="block font-mono text-[0.6875rem]">{m.detail}</span>
+                    ) : null}
                   </dt>
                 </div>
               ))}
@@ -180,7 +196,7 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
               </div>
             </div>
 
-            <h3 className="eyebrow mt-8">Top tools</h3>
+            <h3 className="mt-8 eyebrow">Top tools</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {topTools.map((t) => (
                 <li key={t} className="logo-host chip">
@@ -189,7 +205,7 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
               ))}
             </ul>
 
-            <h3 className="eyebrow mt-8">Contact</h3>
+            <h3 className="mt-8 eyebrow">Contact</h3>
             <div className="no-print mt-4 flex flex-wrap gap-2.5">
               <a
                 href={links.calendly}
@@ -202,39 +218,71 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
                 <span className="sr-only"> (opens Calendly in a new tab)</span>
               </a>
               {hasCv ? (
-                <a href={cvPath} download data-track="cv-download" className="btn btn-outline btn-sm">
+                <a
+                  href={cvPath}
+                  download
+                  data-track="cv-download"
+                  className="btn btn-outline btn-sm"
+                >
                   <Download aria-hidden="true" className="size-4" /> Download CV
                 </a>
               ) : null}
-              <button type="button" onClick={() => copyEmail(links.email)} className="btn btn-outline btn-sm">
+              <button
+                type="button"
+                onClick={() => copyEmail(links.email)}
+                className="btn btn-outline btn-sm"
+              >
                 <Copy aria-hidden="true" className="size-4" /> Copy email
               </button>
             </div>
             <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
               <li>
-                <a href={`mailto:${links.email}`} data-print={links.email} className="link-sweep inline-flex items-center gap-2">
+                <a
+                  href={`mailto:${links.email}`}
+                  data-print={links.email}
+                  className="link-sweep inline-flex items-center gap-2"
+                >
                   <Mail aria-hidden="true" className="size-4 text-gold-text" /> {links.email}
                 </a>
               </li>
               <li>
                 <a href={links.tel} className="link-sweep inline-flex items-center gap-2">
-                  <Phone aria-hidden="true" className="size-4 text-gold-text" /> {links.phoneDisplay}
+                  <Phone aria-hidden="true" className="size-4 text-gold-text" />{" "}
+                  {links.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href={links.whatsapp} data-print="wa.me/37444525179" target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2">
+                <a
+                  href={links.whatsapp}
+                  data-print="wa.me/37444525179"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-sweep inline-flex items-center gap-2"
+                >
                   <WhatsAppIcon className="size-4 text-gold-text" /> WhatsApp
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               <li>
-                <a href={links.telegram} data-print="t.me/+37444525179" target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2">
+                <a
+                  href={links.telegram}
+                  data-print="t.me/+37444525179"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-sweep inline-flex items-center gap-2"
+                >
                   <TelegramIcon className="size-4 text-gold-text" /> Telegram
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               <li className="sm:col-span-2">
-                <a href={links.linkedin} data-print="linkedin.com/in/georgeharutiunian" target="_blank" rel="noopener noreferrer" className="link-sweep inline-flex items-center gap-2 text-gold-text">
+                <a
+                  href={links.linkedin}
+                  data-print="linkedin.com/in/georgeharutiunian"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-sweep inline-flex items-center gap-2 text-gold-text"
+                >
                   <LinkedInIcon size={13} /> <span className="text-text">LinkedIn</span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>

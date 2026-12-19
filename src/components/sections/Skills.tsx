@@ -1,6 +1,7 @@
 import { skillGroups, toolMarqueeRows, tools, type ToolId } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ToolLogo } from "@/components/ui/ToolLogo";
+import { toolLogos } from "@/components/ui/logos";
 import { MarqueeControls } from "./Marquee";
 
 const toolByName = new Map(
@@ -8,7 +9,15 @@ const toolByName = new Map(
 );
 toolByName.set("ai-assisted sales workflows (claude)", "claude");
 
-function MarqueeRow({ ids, direction, label }: { ids: ToolId[]; direction: "left" | "right"; label: string }) {
+function MarqueeRow({
+  ids,
+  direction,
+  label,
+}: {
+  ids: ToolId[];
+  direction: "left" | "right";
+  label: string;
+}) {
   const items = (clone: boolean) =>
     ids.map((id) => (
       <li
@@ -37,7 +46,7 @@ function MarqueeRow({ ids, direction, label }: { ids: ToolId[]; direction: "left
 
 export function Skills({ index }: { index: string }) {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="section-pad relative z-10">
+    <section id="skills" aria-labelledby="skills-title" className="relative z-10 section-pad">
       <div className="container-site">
         <SectionHeading
           id="skills-title"
@@ -52,16 +61,28 @@ export function Skills({ index }: { index: string }) {
             <div
               key={group.id}
               data-reveal
-              className={`card card-hairline p-6 sm:p-7${group.id === "closing" ? " lg:row-span-2" : ""}`}
+              className={`card card-hairline p-6 sm:p-7${group.id === "closing" ? "lg:row-span-2" : ""}`}
             >
               <h3 className="eyebrow">{group.name}</h3>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {group.items.map((item) => {
-                  const toolId = group.id === "stack" ? toolByName.get(item.toLowerCase()) : undefined;
+                  const toolId =
+                    group.id === "stack" ? toolByName.get(item.toLowerCase()) : undefined;
+                  const asset = toolId ? toolLogos[toolId] : undefined;
+                  // A wordmark already spells the name: show it alone (name stays in sr-only text).
+                  const wordmark = asset?.kind === "file" && !asset.label;
                   return (
                     <li key={item} className={toolId ? "logo-host chip" : "chip"}>
-                      {toolId ? <ToolLogo id={toolId} size="xs" decorative showLabel={false} /> : null}
-                      {item}
+                      {toolId && wordmark ? (
+                        <ToolLogo id={toolId} size="xs" />
+                      ) : (
+                        <>
+                          {toolId ? (
+                            <ToolLogo id={toolId} size="xs" decorative showLabel={false} />
+                          ) : null}
+                          {item}
+                        </>
+                      )}
                     </li>
                   );
                 })}

@@ -33,7 +33,9 @@ export function Footer() {
           <div className="no-print">
             <ReduceMotionSwitch />
           </div>
-          <p className="font-mono text-[0.6875rem] text-muted">© {year} {identity.name}</p>
+          <p className="font-mono text-[0.6875rem] text-muted">
+            © {year} {identity.name}
+          </p>
         </div>
       </div>
     </footer>

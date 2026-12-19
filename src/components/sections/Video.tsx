@@ -28,9 +28,14 @@ export function Video({ index }: { index: string }) {
   const embed = videoUrl ? toEmbedUrl(videoUrl) : null;
   if (!embed) return null;
   return (
-    <section id="video" aria-labelledby="video-title" className="section-pad relative z-10">
+    <section id="video" aria-labelledby="video-title" className="relative z-10 section-pad">
       <div className="container-site">
-        <SectionHeading id="video-title" index={index} eyebrow="Video intro" title="Hear it from me." />
+        <SectionHeading
+          id="video-title"
+          index={index}
+          eyebrow="Video intro"
+          title="Hear it from me."
+        />
         <div data-reveal className="card overflow-hidden p-2">
           <VideoEmbed src={embed} title="Video intro from George Harutyunyan" />
         </div>

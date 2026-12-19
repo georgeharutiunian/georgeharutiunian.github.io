@@ -33,6 +33,16 @@
   --bar-track: rgba(244, 239, 230, 0.06);
 }
 
+/* Plain custom properties for hand-written CSS (theme-independent) */
+:root {
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease-out-3: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power3: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
 .light {
   color-scheme: light;
   --bg: #f7f3ea;
@@ -77,6 +87,7 @@
 
   --ease-out-3: cubic-bezier(0.215, 0.61, 0.355, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-power3: cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 @theme {
@@ -98,6 +109,7 @@
 
 @layer base {
   html {
+    overflow-x: clip;
     background: var(--bg);
     color: var(--text);
     -webkit-text-size-adjust: 100%;
@@ -215,7 +227,9 @@ html.lenis body {
 @utility mono-num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "zero" 0;
+  font-feature-settings:
+    "tnum" 1,
+    "zero" 0;
 }
 
 @utility hairline {
@@ -399,6 +413,10 @@ html.lenis body {
   background-color: var(--logo-chip-hover);
   border-color: transparent;
 }
+.logo-host:hover .si-logo,
+.logo-host:focus-visible .si-logo {
+  color: var(--brand);
+}
 .dark .logo-host:hover .logo-label,
 .dark .logo-host:focus-visible .logo-label {
   color: #0d1b2a;
@@ -523,13 +541,19 @@ html.lenis body {
   display: none;
 }
 .motion .counter:not(.is-done) .counter-final {
-  display: none;
+  visibility: hidden;
 }
 .motion .counter:not(.is-done) .counter-start {
-  display: inline;
+  display: block;
 }
 
 /* Section reveals: hidden only when JS motion is on; keyboard focus always reveals */
+.motion [data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-power3),
+    transform 0.7s var(--ease-power3);
+  transition-delay: var(--reveal-delay, 0s);
+}
 .motion [data-reveal]:not(.is-revealed) {
   opacity: 0;
   transform: translate3d(0, 28px, 0);
@@ -539,7 +563,10 @@ html.lenis body {
   transform: none !important;
 }
 
-/* Quota bars start empty */
+/* Quota bars: final fill by default, empty until the runtime animates them */
+.quota-fill {
+  transform: scaleX(var(--fill));
+}
 .motion .quota-fill:not(.is-done) {
   transform: scaleX(0);
 }
@@ -569,6 +596,7 @@ html.lenis body {
   animation-direction: reverse;
 }
 .marquee.is-paused .marquee-track,
+.marquee.is-offscreen .marquee-track,
 .marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
@@ -577,7 +605,228 @@ html.lenis body {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+
+/* ─── How I sell: pipeline ───────────────────────────────────────────────── */
+
+/* Default (mobile, reduced motion, no JS): a vertical stepper, board hidden */
+.pipeline-board,
+.pipeline-tracker {
+  display: none;
+}
+.pipeline-steps {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  padding-left: 3.25rem;
+}
+.pipeline-steps::before {
+  content: "";
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), var(--border-strong));
+}
+.pipeline-step-node {
+  position: absolute;
+  left: -3.25rem;
+  top: -0.45rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: var(--bg);
+  color: var(--gold-text);
+  font-size: 0.6875rem;
+  transition:
+    border-color 0.5s var(--ease-out-3),
+    color 0.5s var(--ease-out-3),
+    background-color 0.5s var(--ease-out-3);
+}
+.motion .pipeline-step:not(.is-revealed) .pipeline-step-node {
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+
+/* Wide screens without the scroll story: stage cards in a grid */
+@media (min-width: 1024px) {
+  .pipeline-scene:not(.is-story) .pipeline-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3.5rem 2.5rem;
+    padding-left: 0;
+  }
+  .pipeline-scene:not(.is-story) .pipeline-steps::before {
+    display: none;
+  }
+  .pipeline-scene:not(.is-story) .pipeline-step {
+    border-top: 1px solid var(--border-strong);
+    padding-top: 2.25rem;
+  }
+  .pipeline-scene:not(.is-story) .pipeline-step-node {
+    left: 0;
+    top: -1rem;
+  }
+}
+
+/* Desktop scroll story (set by the motion runtime): pinned, one stage at a time */
+.pipeline-scene.is-story {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100svh;
+}
+.pipeline-scene.is-story .pipeline-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  padding-block: 4.5rem 1.5rem;
+}
+.pipeline-scene.is-story .pipeline-copy {
+  grid-column: span 5 / span 5;
+}
+.pipeline-scene.is-story .pipeline-board {
+  display: block;
+  grid-column: span 7 / span 7;
+}
+.pipeline-scene.is-story .pipeline-tracker {
+  display: block;
+}
+.pipeline-scene.is-story .pipeline-steps {
+  gap: 0;
+  padding-left: 0;
+}
+.pipeline-scene.is-story .pipeline-steps::before,
+.pipeline-scene.is-story .pipeline-step-node {
+  display: none;
+}
+/* All stages stay in the accessibility tree; only the current one is visible */
+.pipeline-scene.is-story .pipeline-step {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.45s var(--ease-out-3),
+    transform 0.6s var(--ease-expo);
+}
+.pipeline-scene.is-story .pipeline-step:not(.is-active) {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  pointer-events: none;
+}
+.pipeline-scene.is-story .pipeline-step.is-active {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s;
+}
+[data-tracker-seg],
+[data-deal-progress] {
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.board-node {
+  transition:
+    fill 0.4s var(--ease-out-3),
+    stroke 0.4s var(--ease-out-3);
+}
+.board-node-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.5s var(--ease-out-3),
+    transform 0.6s var(--ease-expo);
+}
+[data-board-node].is-reached .board-node {
+  fill: var(--gold);
+  stroke: var(--gold);
+}
+[data-board-node].is-current .board-node-halo {
+  opacity: 0.22;
+  transform: scale(1.5);
+}
+.board-label {
+  transition: color 0.4s var(--ease-out-3);
+}
+.board-label.is-reached {
+  color: var(--gold-text);
+}
+
+/* Closed-won: a short burst of gold lines around the deal card */
+.deal-burst {
+  z-index: -1;
+  width: 0;
+  height: 0;
+}
+.deal-burst > span {
+  position: absolute;
+  left: -1px;
+  top: -8px;
+  width: 2px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0;
+  transform: rotate(var(--a)) translateY(-70px);
+}
+.deal-burst.is-bursting > span {
+  animation: burst 0.9s var(--ease-expo) both;
+}
+.deal-burst.is-bursting > span:nth-child(odd) {
+  animation-duration: 1.1s;
+}
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-70px) scaleY(0.3);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-160px) scaleY(1);
+  }
+}
+
+/* ─── Experience timeline ─────────────────────────────────────────────────── */
+
+.timeline-node .node-glow {
+  background: radial-gradient(circle, var(--gold-glow), transparent 70%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 0.5s var(--ease-out-3),
+    transform 0.7s var(--ease-expo);
+}
+.timeline-node .node-dot {
+  transition:
+    border-color 0.4s var(--ease-out-3),
+    color 0.4s var(--ease-out-3);
+}
+.timeline-role.is-active .node-glow {
+  opacity: 1;
+  transform: scale(1.35);
+}
+.timeline-role.is-active .node-dot,
+html:not(.motion) .timeline-role .node-dot {
+  border-color: var(--gold);
+  color: var(--gold-text);
+}
+
+/* ─── Toast ───────────────────────────────────────────────────────────────── */
+
+.toast-in {
+  animation: toast-in 0.45s var(--ease-expo) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -603,6 +852,11 @@ html.lenis body {
 }
 .reduce-motion .marquee [data-clone] {
   display: none;
+}
+.reduce-motion .marquee ul {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.75rem;
 }
 .reduce-motion .pulse-dot::after {
   display: none;

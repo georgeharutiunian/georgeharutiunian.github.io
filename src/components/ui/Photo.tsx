@@ -37,7 +37,7 @@ export function Photo({
     <picture className={cn("block", className)}>
       <source type="image/avif" srcSet={srcSet(base, widths, width, "avif")} sizes={sizes} />
       <source type="image/webp" srcSet={srcSet(base, widths, width, "webp")} sizes={sizes} />
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export: <picture> with pre-built AVIF/WebP */}
+      {/* Static export: <picture> with pre-built AVIF/WebP instead of next/image */}
       <img
         src={`${base}.webp`}
         width={width}
@@ -55,7 +55,13 @@ export function Photo({
 }
 
 /** Tasteful navy placeholder used if a photo file is missing. */
-export function PhotoPlaceholder({ label = "GH", className }: { label?: string; className?: string }) {
+export function PhotoPlaceholder({
+  label = "GH",
+  className,
+}: {
+  label?: string;
+  className?: string;
+}) {
   return (
     <div
       role="img"

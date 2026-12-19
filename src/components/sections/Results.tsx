@@ -6,18 +6,13 @@ const SCALE_MAX = 120;
 
 export function Results({ index }: { index: string }) {
   return (
-    <section id="results" aria-labelledby="results-title" className="section-pad relative z-10">
+    <section id="results" aria-labelledby="results-title" className="relative z-10 section-pad">
       <div className="container-site">
         <SectionHeading
           id="results-title"
           index={index}
           eyebrow="Results · Quota attainment"
-          title={
-            <>
-              I beat quota in every AE role,
-              <br className="hidden md:block" /> and the results grew each time.
-            </>
-          }
+          title="I beat quota in every AE role, and the results grew each time."
           intro="112% at 10Web, 107% at Solicy, 102% at Zocdoc. Each bar fills to quota, then past it."
         />
 
@@ -51,7 +46,10 @@ export function Results({ index }: { index: string }) {
                   </p>
                 </div>
 
-                <div aria-hidden="true" className="relative mt-10 h-3.5 rounded-full bg-[var(--bar-track)]">
+                <div
+                  aria-hidden="true"
+                  className="relative mt-10 h-3.5 rounded-full bg-[var(--bar-track)]"
+                >
                   <div
                     className="quota-fill absolute inset-0 origin-left rounded-full bg-gold light:shadow-[inset_0_0_0_1px_rgba(138,94,15,0.55)]"
                     style={{ "--fill": fill } as React.CSSProperties}
@@ -59,7 +57,10 @@ export function Results({ index }: { index: string }) {
                     data-quota={100 / SCALE_MAX}
                   />
                   {/* Marked 100% quota line */}
-                  <div className="absolute -top-2.5 -bottom-2.5 w-px bg-text/70" style={{ left: `${(100 / SCALE_MAX) * 100}%` }}>
+                  <div
+                    className="absolute -top-2.5 -bottom-2.5 w-px bg-text/70"
+                    style={{ left: `${(100 / SCALE_MAX) * 100}%` }}
+                  >
                     <span className="absolute -top-6 left-1/2 -translate-x-1/2 font-mono text-[0.625rem] tracking-widest whitespace-nowrap text-muted uppercase">
                       100% quota
                     </span>

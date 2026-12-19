@@ -157,8 +157,12 @@ export const identity = {
   focusAreas: ["Outbound Prospecting & Closing", "AI & SaaS Sales", "Fintech & B2B Tech"],
   pitch: "I find my own deals, run the whole sales process, and close.",
   location: "Yerevan, Armenia",
+  /** Armenia time, no daylight saving. */
+  timezone: "UTC+4",
   timezoneNote: "Yerevan, Armenia (UTC+4) · Comfortable working US hours",
+  /** The availability badge, and its two halves for places that show them separately. */
   availability: "Open to remote AE and SDR/BDR roles · Comfortable working US hours",
+  openTo: "Open to remote AE and SDR/BDR roles",
   targetRoles: ["Account Executive (SaaS / AI)", "SDR / BDR"],
   summary:
     "Full-cycle Account Executive with 5 years in B2B sales, selling SaaS, AI and tech services to SaaS companies, hosting providers, MSPs, fintech companies and US healthcare practices, mostly to US and European buyers. I build pipeline from zero through outbound prospecting, run the full sales cycle from first outreach to signed contract, and turn small first deals into large yearly contracts. I beat quota in every AE role, with results growing each time.",
@@ -469,7 +473,8 @@ export const dealStories: DealStory[] = [
       "Full-cycle selling of an AI website builder, white-label platform and API to SaaS companies, hosting providers and MSPs.",
     action:
       "I run deals from first outreach to signed contract. Average deal $10K–$15K ARR, largest deal $30K ARR.",
-    result: "About $900K new ARR in the first year across 60+ deals, with an average sales cycle of about 2 weeks.",
+    result:
+      "About $900K new ARR in the first year across 60+ deals, with an average sales cycle of about 2 weeks.",
   },
   {
     id: "zocdoc-promotion",
@@ -487,8 +492,7 @@ export const dealStories: DealStory[] = [
     title: "Solicy: multiplying the team",
     metric: { value: "2×", label: "monthly booked meetings for my SDRs" },
     context: "At Solicy I sourced most of my deals through my own outbound prospecting.",
-    action:
-      "I coached 6 SDRs weekly and grew pipeline 45% in my first year.",
+    action: "I coached 6 SDRs weekly and grew pipeline 45% in my first year.",
     result:
       "The SDRs doubled their monthly booked meetings, and accounts I opened drove another $850K in upsell and cross-sell.",
   },

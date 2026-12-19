@@ -99,7 +99,10 @@ export function Counter({
   }, [parts, separator, delay, duration]);
 
   return (
-    <span ref={rootRef} className={cn("counter relative inline-block whitespace-nowrap", className)}>
+    <span
+      ref={rootRef}
+      className={cn("counter relative inline-block whitespace-nowrap", className)}
+    >
       <span className="sr-only">{finalText}</span>
       <span aria-hidden="true" className="counter-final">
         {finalText}

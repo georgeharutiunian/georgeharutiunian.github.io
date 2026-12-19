@@ -17,7 +17,7 @@ export function SectionHeading({
 }) {
   return (
     <header className={cn("mb-12 max-w-3xl md:mb-16", className)} data-reveal>
-      <p className="eyebrow flex items-center gap-3">
+      <p className="flex items-center gap-3 eyebrow">
         <span className="mono-num">{index}</span>
         <span aria-hidden="true" className="h-px w-8 bg-gold" />
         <span>{eyebrow}</span>

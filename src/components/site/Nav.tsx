@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { m } from "motion/react";
 import { ArrowUpRight, Command, Download, Menu, Search, Timer, X } from "lucide-react";
 import { cvPath, identity, links, navSections } from "@/content/profile";
@@ -13,7 +13,15 @@ import { ThemeToggle } from "./ThemeToggle";
 const subscribeNoop = () => () => {};
 const isMacClient = () => /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
 
-export function Nav({ hasCv }: { hasCv: boolean }) {
+export function Nav({ hasCv, showVideo }: { hasCv: boolean; showVideo: boolean }) {
+  // The video link only appears once profile.videoUrl is set.
+  const sections = useMemo(
+    () =>
+      showVideo
+        ? [...navSections.slice(0, 6), { id: "video", label: "Video" }, navSections[6]]
+        : [...navSections],
+    [showVideo],
+  );
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,14 +39,16 @@ export function Nav({ hasCv }: { hasCv: boolean }) {
 
   // Highlight the section currently in view.
   useEffect(() => {
-    const ids = navSections.map((s) => s.id);
+    const ids = sections.map((s) => s.id);
     const els = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
     const visible = new Map<string, number>();
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+        entries.forEach((e) =>
+          visible.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0),
+        );
         let best: string | null = null;
         let bestRatio = 0;
         for (const id of ids) {
@@ -54,7 +64,7 @@ export function Nav({ hasCv }: { hasCv: boolean }) {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [sections]);
 
   // Open/close the full-screen mobile menu (native modal dialog: focus trap + Esc).
   useEffect(() => {
@@ -93,7 +103,7 @@ export function Nav({ hasCv }: { hasCv: boolean }) {
       <nav
         aria-label="Main"
         className={cn(
-          "container-site relative flex h-[72px] items-center gap-4 transition-transform duration-500 ease-[var(--ease-expo)]",
+          "relative container-site flex h-[72px] items-center gap-4 transition-transform duration-500 ease-[var(--ease-expo)]",
           scrolled && "-translate-y-[5px]",
         )}
       >
@@ -110,7 +120,7 @@ export function Nav({ hasCv }: { hasCv: boolean }) {
         </a>
 
         <ul className="ml-4 hidden items-center gap-1 lg:flex">
-          {navSections.map((s) => (
+          {sections.map((s) => (
             <li key={s.id}>
               <a
                 href={`#${s.id}`}
@@ -183,7 +193,7 @@ export function Nav({ hasCv }: { hasCv: boolean }) {
       <div
         aria-hidden="true"
         className={cn(
-          "nav-hairline hairline absolute inset-x-0 top-[71px] origin-left opacity-60 transition-transform duration-500 ease-[var(--ease-expo)]",
+          "nav-hairline absolute inset-x-0 top-[71px] hairline origin-left opacity-60 transition-transform duration-500 ease-[var(--ease-expo)]",
           scrolled && "-translate-y-[10px]",
         )}
       />
@@ -214,7 +224,7 @@ export function Nav({ hasCv }: { hasCv: boolean }) {
           {menuOpen ? (
             <nav aria-label="Mobile" className="mt-10 flex-1 overflow-y-auto">
               <ul className="space-y-1">
-                {navSections.map((s, i) => (
+                {sections.map((s, i) => (
                   <m.li
                     key={s.id}
                     initial={{ opacity: 0, y: 28 }}
@@ -226,7 +236,9 @@ export function Nav({ hasCv }: { hasCv: boolean }) {
                       onClick={go(s.id)}
                       className="flex items-baseline gap-4 py-2 font-display text-[2.1rem] leading-tight tracking-tight"
                     >
-                      <span className="mono-num text-xs text-gold-text">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="mono-num text-xs text-gold-text">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       {s.label}
                     </a>
                   </m.li>

@@ -109,57 +109,96 @@ export default function CommandMenuDialog({ open, onOpenChange, hasCv, showVideo
                 placeholder="Jump to a section or run a command…"
                 className="h-14 w-full bg-transparent text-[1rem] text-text outline-none placeholder:text-muted"
               />
-              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted">esc</kbd>
+              <kbd className="rounded border border-line px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted">
+                esc
+              </kbd>
             </div>
             <Command.List className="max-h-[min(60vh,26rem)] overflow-y-auto p-2">
-              <Command.Empty className="px-3 py-6 text-center text-sm text-muted">No results.</Command.Empty>
+              <Command.Empty className="px-3 py-6 text-center text-sm text-muted">
+                No results.
+              </Command.Empty>
               <Command.Group heading="Actions">
-                <Item value="Book a 30-min call" keywords={["calendly", "meeting", "schedule"]} onSelect={run(() => {
-                  track("calendly-click");
-                  window.open(links.calendly, "_blank", "noopener,noreferrer");
-                })}>
-                  <ArrowUpRight aria-hidden="true" className="size-4 text-gold-text" /> Book a 30-min call
+                <Item
+                  value="Book a 30-min call"
+                  keywords={["calendly", "meeting", "schedule"]}
+                  onSelect={run(() => {
+                    track("calendly-click");
+                    window.open(links.calendly, "_blank", "noopener,noreferrer");
+                  })}
+                >
+                  <ArrowUpRight aria-hidden="true" className="size-4 text-gold-text" /> Book a
+                  30-min call
                 </Item>
-                <Item value="Copy email" keywords={["mail", "contact"]} onSelect={run(() => void copyEmail(links.email))}>
+                <Item
+                  value="Copy email"
+                  keywords={["mail", "contact"]}
+                  onSelect={run(() => void copyEmail(links.email))}
+                >
                   <Copy aria-hidden="true" className="size-4 text-gold-text" /> Copy email
                 </Item>
                 {hasCv ? (
-                  <Item value="Download CV" keywords={["resume", "pdf"]} onSelect={run(() => {
-                    track("cv-download");
-                    const a = document.createElement("a");
-                    a.href = cvPath;
-                    a.download = "";
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                  })}>
+                  <Item
+                    value="Download CV"
+                    keywords={["resume", "pdf"]}
+                    onSelect={run(() => {
+                      track("cv-download");
+                      const a = document.createElement("a");
+                      a.href = cvPath;
+                      a.download = "";
+                      document.body.appendChild(a);
+                      a.click();
+                      a.remove();
+                    })}
+                  >
                     <Download aria-hidden="true" className="size-4 text-gold-text" /> Download CV
                   </Item>
                 ) : null}
-                <Item value="Open LinkedIn" keywords={["profile", "social"]} onSelect={run(() => window.open(links.linkedin, "_blank", "noopener,noreferrer"))}>
+                <Item
+                  value="Open LinkedIn"
+                  keywords={["profile", "social"]}
+                  onSelect={run(() => window.open(links.linkedin, "_blank", "noopener,noreferrer"))}
+                >
                   <span className="grid size-4 place-items-center text-gold-text">
                     <LinkedInIcon size={12} />
                   </span>
                   Open LinkedIn
                 </Item>
-                <Item value="Open 30-second recruiter view" keywords={["summary", "recruiter", "print"]} onSelect={run(openRecruiterView)}>
-                  <Timer aria-hidden="true" className="size-4 text-gold-text" /> Open 30-second recruiter view
+                <Item
+                  value="Open 30-second recruiter view"
+                  keywords={["summary", "recruiter", "print"]}
+                  onSelect={run(openRecruiterView)}
+                >
+                  <Timer aria-hidden="true" className="size-4 text-gold-text" /> Open 30-second
+                  recruiter view
                 </Item>
-                <Item value="Toggle theme" keywords={["dark", "light", "mode"]} onSelect={run(() => {
-                  const isLight = document.documentElement.classList.contains("light");
-                  setTheme(isLight ? "dark" : "light");
-                })}>
+                <Item
+                  value="Toggle theme"
+                  keywords={["dark", "light", "mode"]}
+                  onSelect={run(() => {
+                    const isLight = document.documentElement.classList.contains("light");
+                    setTheme(isLight ? "dark" : "light");
+                  })}
+                >
                   <Contrast aria-hidden="true" className="size-4 text-gold-text" /> Toggle theme
                 </Item>
-                <Item value="Toggle reduced motion" keywords={["animation", "accessibility"]} onSelect={run(() =>
-                  setReducedMotion(!document.documentElement.classList.contains("reduce-motion")),
-                )}>
-                  <Pause aria-hidden="true" className="size-4 text-gold-text" /> Toggle reduced motion
+                <Item
+                  value="Toggle reduced motion"
+                  keywords={["animation", "accessibility"]}
+                  onSelect={run(() =>
+                    setReducedMotion(!document.documentElement.classList.contains("reduce-motion")),
+                  )}
+                >
+                  <Pause aria-hidden="true" className="size-4 text-gold-text" /> Toggle reduced
+                  motion
                 </Item>
               </Command.Group>
               <Command.Group heading="Jump to">
                 {sections.map((s) => (
-                  <Item key={s.id} value={`Go to ${s.label}`} onSelect={run(() => scrollToSection(s.id))}>
+                  <Item
+                    key={s.id}
+                    value={`Go to ${s.label}`}
+                    onSelect={run(() => scrollToSection(s.id))}
+                  >
                     <Hash aria-hidden="true" className="size-4 text-gold-text" /> {s.label}
                   </Item>
                 ))}
