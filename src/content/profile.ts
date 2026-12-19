@@ -115,15 +115,6 @@ export type PipelineStage = {
   stat?: { value: string; label: string };
 };
 
-export type WorkflowStep = {
-  id: string;
-  title: string;
-  body: string;
-  tools: ToolId[];
-  /** TODO(George): review — set to false once you've confirmed the wording. */
-  needsReview: boolean;
-};
-
 export type SkillGroup = { id: string; name: string; items: string[] };
 
 export type Education = {
@@ -558,46 +549,6 @@ export const pipelineStages: PipelineStage[] = [
   },
 ];
 
-// ── AI sales workflow ───────────────────────────────────────────────────────
-// TODO(George): review — confirm the wording of all four steps below.
-
-export const aiWorkflow: WorkflowStep[] = [
-  {
-    id: "research",
-    title: "Research accounts and contacts",
-    body: "I find the right accounts and people in Sales Navigator, Apollo, Clay and ZoomInfo. Claude and Codex help me research each one before the first touch.",
-    tools: ["claude", "codex", "linkedin-sales-navigator", "apollo", "clay", "zoominfo"],
-    needsReview: true,
-  },
-  {
-    id: "lists",
-    title: "Build and enrich lists",
-    body: "I build and enrich target lists with Apollo and Clay.",
-    tools: ["apollo", "clay"],
-    needsReview: true,
-  },
-  {
-    id: "outreach",
-    title: "Write and test outreach",
-    body: "I write and sharpen outreach with Claude and Codex, then test it in Lemlist, Instantly and Brevo.",
-    tools: ["claude", "codex", "lemlist", "instantly", "brevo"],
-    needsReview: true,
-  },
-  {
-    id: "calls-crm",
-    title: "Prep calls, review recordings, keep the CRM clean",
-    body: "Claude and Codex help me prep calls and review Gong recordings. I call through Aircall and keep HubSpot and Salesforce clean.",
-    tools: ["claude", "codex", "gong", "aircall", "hubspot", "salesforce"],
-    needsReview: true,
-  },
-];
-
-/** The AI assistants in the workflow (shown apart from the rest of the stack). */
-export const aiTools: ToolId[] = ["claude", "codex"];
-
-export const aiWorkflowCertNote =
-  "Backed by Anthropic's AI Fluency and AI: Framework & Foundations certifications (2025).";
-
 // ── Skills ──────────────────────────────────────────────────────────────────
 
 export const skillGroups: SkillGroup[] = [
@@ -766,14 +717,6 @@ export const sectionCopy = {
     intro:
       "Oldest first, so you can see the growth: TCO SDR → Zocdoc SDR → Zocdoc AE → Solicy AE → 10Web AE.",
   },
-  aiWorkflow: {
-    eyebrow: "AI sales workflow · Claude & Codex",
-    title: "My AI-assisted sales workflow.",
-    intro:
-      "Four steps from first research to a clean CRM, with Claude, Codex and my whole sales stack.",
-    aiLabel: "With AI",
-    toolsLabel: "In my stack",
-  },
   skills: {
     eyebrow: "Skills & sales stack",
     title: "Skills, stack and markets.",
@@ -805,7 +748,6 @@ export const navSections = [
   { id: "how-i-sell", label: "How I sell" },
   { id: "deals", label: "Deals" },
   { id: "experience", label: "Experience" },
-  { id: "ai-workflow", label: "AI workflow" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
@@ -813,7 +755,7 @@ export const navSections = [
 /** Every section, for the ⌘K menu (video only appears when videoUrl is set). */
 export const allSections = [
   { id: "top", label: "Top" },
-  ...navSections.slice(0, 6),
+  ...navSections.filter((s) => s.id !== "contact"),
   { id: "video", label: "Video intro" },
   { id: "education", label: "Education & certifications" },
   { id: "contact", label: "Contact" },
