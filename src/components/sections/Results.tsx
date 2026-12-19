@@ -22,7 +22,7 @@ export function Results({ index }: { index: string }) {
             const over = r.attainment - 100;
             return (
               <li key={r.company} data-reveal className="quota-row">
-                <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                <div className="flex flex-col items-start gap-y-2 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-6">
                   <h3 className="font-display text-h3">{r.company}</h3>
                   <p className="flex items-baseline gap-3">
                     <span className="sr-only">

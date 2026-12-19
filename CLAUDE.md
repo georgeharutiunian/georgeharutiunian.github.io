@@ -38,6 +38,7 @@ AE role in SaaS/AI first, SDR/BDR second. Live at https://georgeharutiunian.gith
 | Desktop extras (Lenis, pinned pipeline; GSAP, lazy) | `src/components/motion/runtime.ts` |
 | Tool / employer logo registry | `src/components/ui/logos.ts`, files in `public/logos/` |
 | Social image (built at build time) | `src/app/og-image.png/route.tsx` |
+| Favicon and app icons (gold line portrait) | sources in `scripts/icon/`, files in `public/` (`npm run icons`) |
 | CV | `public/George-Harutyunyan-CV.pdf` (if missing: buttons hide, build warns) |
 
 ## Design system: "Boardroom"
@@ -60,10 +61,19 @@ primary actions). No purple/blue AI gradients, neon glows or glassmorphism.
 
 - Tailwind v4 reads the tokens (`bg-bg`, `text-muted`, `text-gold-text`, `border-line`...).
 - Theme: next-themes, class strategy, dark by default, remembered (`gh-theme`), no flash.
-- Fonts (`next/font/local`, self-hosted): Fraunces (display, opsz axis; SOFT fixed at 50 in the
-  file), Inter (UI/body), JetBrains Mono (numbers, tabular). The files are trimmed to Latin and
-  the axes/features we use (`scripts/subset-fonts.py`, details in `src/app/fonts/README.md`).
-  Hero name ~96–128px on desktop.
+- Fonts (`next/font/local`, self-hosted, all SIL OFL): Funnel Display (headings, name), Funnel
+  Sans (UI/body; its figures are tabular by default), Martian Mono (numbers and labels). About
+  46 KB in total: Latin only, weights 400–700, only the features we use (`scripts/subset-fonts.py`,
+  details in `src/app/fonts/README.md`). Martian Mono runs wide: keep big numbers on one line
+  (`whitespace-nowrap`) and check phones when adding mono text. Never Inter, Fraunces, Playfair,
+  Poppins, Montserrat, Roboto, Geist or other overused fonts.
+- Hero ("Cover"): the round headshot in the middle, the four headline numbers around it as cover
+  lines (≥1024px; a ruled row below on phones and tablets), the name underneath, on one line
+  from 640px (40px on phones, 96px on desktop, 25% under the old size). Sizes live in the
+  `.cover` CSS variables. On desktop the photo shrinks on short screens (`100svh - 35rem`) so
+  the name, pitch and buttons fit the first screen.
+- Site icon: a gold line portrait of George on navy, drawn from his headshot. Never initials or
+  a monogram ("GH" is gone everywhere). 16 and 32 px use the bolder `portrait-small.svg`.
 - Layout: ~1200px max width (`container-site`), section padding 120px+ desktop / 72px mobile
   (`section-pad`). Cards: surface, 1px border, 16px radius, gold top hairline on hover.
 - Icons: lucide-react. Tool logos: real logos only (simple-icons or official files), shown
@@ -72,14 +82,15 @@ primary actions). No purple/blue AI gradients, neon glows or glassmorphism.
   no mask-image).
 - WCAG AA contrast. Avoid small `--success` text on `--surface-2` in light mode (4.28:1).
 - Photos: never change site colors for photos. `npm run images` bakes a navy→ivory split-tone
-  into the B&W photos; CSS adds the vignette, film grain and thin gold frame (`.photo-frame`).
+  into the B&W photos; CSS adds the vignette, film grain and thin gold rings (`.photo-frame`).
   Only the cropped headshot (`george-headshot-crop.*`, crop x 113–798, y 0–685) is used; never
   the original.
 
 ## Motion rules
 
 - `MotionRuntime` starts after first paint (idle callback). Every screen gets `scroll-lite.ts`:
-  section reveals, quota bars, timeline line and hero parallax with IntersectionObserver + rAF,
+  section reveals, quota bars, timeline line and hero parallax (the photo and its cover lines)
+  with IntersectionObserver + rAF,
   no libraries. Desktops (≥1024px) also lazy-load `runtime.ts` in its own chunk: Lenis (fine
   pointers only) and the GSAP + ScrollTrigger pinned pipeline. Motion (`motion/react`) is for
   micro-interactions only.
@@ -92,9 +103,10 @@ primary actions). No purple/blue AI gradients, neon glows or glassmorphism.
 
 ## Performance and accessibility notes
 
-- Lighthouse mobile target: Performance ≥ 90, the rest 100. The hero pitch is the LCP element:
-  it must be visible from the first frame (transform-only intro). Don't add font files or
-  scripts to the critical path; GoatCounter loads `lazyOnload`.
+- Lighthouse mobile target: Performance ≥ 90, the rest 100 (measure with gzip, as GitHub Pages
+  serves it: `npx serve out`). The hero headshot (phones) and pitch are the LCP candidates: both
+  are visible from the first frame (transform-only intro) and the headshot is preloaded with high
+  priority. Don't add font files or scripts to the critical path; GoatCounter loads `lazyOnload`.
 - Below 1024px, sections after the hero use `content-visibility: auto` (desktop keeps full layout
   for the pin). Full-page screenshots must scroll and stitch, or off-screen sections look blank.
 - The recruiter view renders its content on first open; marquee copies are added client-side
@@ -102,8 +114,9 @@ primary actions). No purple/blue AI gradients, neon glows or glassmorphism.
 - Dialogs are native `<dialog>` + `showModal()`. `DialogFocusTrap` wraps Tab inside the open
   one. Open the recruiter view with `openRecruiterView()` (pushState, so focus returns to the
   trigger on close), never by assigning `location.hash`.
-- Class names built with template strings need a leading space in the conditional part
-  (`` `a${on ? " b" : ""}` ``), or use `cn()`.
+- Conditional class names: always use `cn()`. Don't build them with template strings: the
+  Prettier Tailwind plugin strips the leading space in the conditional part, which glues two
+  classes into one invalid class.
 
 ## Commands
 

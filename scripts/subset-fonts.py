@@ -1,21 +1,24 @@
 """
-Rebuilds the trimmed web fonts in src/app/fonts/ from Google Fonts' Latin subsets.
+Rebuilds the trimmed web fonts in src/app/fonts/ from their Latin variable files.
 
-Sources (SIL Open Font License 1.1): the "latin" woff2 files Google Fonts serves for
-  - Fraunces (axes opsz, wght, SOFT)
-  - Inter (wght)
-  - JetBrains Mono (wght)
-Download them from https://fonts.google.com (or the css2 API) into one folder, named
-fraunces-latin.woff2, inter-latin.woff2 and jbmono-latin.woff2, then run:
+Sources (SIL Open Font License 1.1): the "latin" variable woff2 files from Fontsource
+(npm @fontsource-variable/<name>, folder files/) or Google Fonts:
+  - Funnel Display  (funnel-display-latin-wght-normal.woff2, axis wght)
+  - Funnel Sans     (funnel-sans-latin-wght-normal.woff2, axis wght)
+  - Martian Mono    (martian-mono-latin-wght-normal.woff2, axis wght, standard width)
+Copy them into one folder as funnel-display-latin.woff2, funnel-sans-latin.woff2 and
+martian-mono-latin.woff2, then run:
 
   pip install fonttools brotli
   python scripts/subset-fonts.py <that folder>
 
-What it does (about 209 KB -> 120 KB):
-  - Fraunces: fixes SOFT at 50 ("slightly soft"), keeps optical size, keeps weights 300-700.
-  - JetBrains Mono: drops the code ligatures (the site only shows numbers and labels).
-  - All three: keep the same Latin character range, drop unused OpenType features.
+What it does (about 58 KB -> 46 KB, against 120 KB for the old trio):
+  - All three: keep weights 400-700 (the site uses 400, 450, 500 and 600), the same Latin
+    character range, and only the OpenType features the site needs.
+  - Funnel keeps tabular and proportional figures (tabular is its default) and kerning.
+  - Martian Mono drops its contextual alternates and fractions (it only shows numbers and labels).
 """
+import io
 import os
 import sys
 
@@ -29,10 +32,11 @@ LATIN = (
 )
 OUT = os.path.join(os.path.dirname(__file__), "..", "src", "app", "fonts")
 
+FUNNEL_FEATURES = ["ccmp", "locl", "liga", "kern", "mark", "mkmk", "tnum", "pnum"]
 FONTS = [
-    ("fraunces-latin.woff2", "fraunces-latin.woff2", {"SOFT": 50, "wght": (300, 700)}, ["liga", "rvrn", "kern"]),
-    ("inter-latin.woff2", "inter-latin.woff2", None, ["calt", "ccmp", "locl", "tnum", "kern"]),
-    ("jbmono-latin.woff2", "jetbrains-mono-latin.woff2", None, ["ccmp", "locl", "kern"]),
+    ("funnel-display-latin.woff2", "funnel-display-latin.woff2", {"wght": (400, 700)}, FUNNEL_FEATURES),
+    ("funnel-sans-latin.woff2", "funnel-sans-latin.woff2", {"wght": (400, 700)}, FUNNEL_FEATURES),
+    ("martian-mono-latin.woff2", "martian-mono-latin.woff2", {"wght": (400, 700)}, ["ccmp", "locl"]),
 ]
 
 
@@ -49,6 +53,11 @@ def main(src_dir):
         font = TTFont(os.path.join(src_dir, src))
         if limits:
             font = instancer.instantiateVariableFont(font, limits, updateFontNames=False)
+            # Round-trip once so the subsetter sees fully loaded tables
+            buffer = io.BytesIO()
+            font.save(buffer)
+            buffer.seek(0)
+            font = TTFont(buffer)
         options = subset.Options()
         options.flavor = "woff2"
         options.layout_features = features

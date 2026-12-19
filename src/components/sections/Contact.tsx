@@ -123,7 +123,7 @@ export function Contact({
 
             <ul
               data-reveal
-              className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2"
+              className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-1"
               aria-label="Other ways to reach me"
             >
               {channels.map(({ href, label, detail, icon, external }) => (

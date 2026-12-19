@@ -19,6 +19,7 @@ import { formatParts } from "@/components/ui/Counter";
 import { LinkedInIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
 import { Photo, PhotoPlaceholder } from "@/components/ui/Photo";
 import { ToolLogo } from "@/components/ui/ToolLogo";
+import { cn } from "@/components/ui/cn";
 
 /** "https://wa.me/123/" → "wa.me/123", for the printed page. */
 const bareUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
@@ -163,7 +164,10 @@ export function RecruiterView({ hasCv, hasHeadshot }: { hasCv: boolean; hasHeads
                 {headlineMetrics.map((m) => (
                   <div
                     key={m.id}
-                    className={`rounded-2xl border border-line bg-surface p-4${m.id === "quota" ? "col-span-2" : ""}`}
+                    className={cn(
+                      "rounded-2xl border border-line bg-surface p-4",
+                      m.id === "quota" && "col-span-2",
+                    )}
                   >
                     <dd className="font-mono text-[1.35rem] leading-none font-medium text-gold-text">
                       {formatParts(

@@ -1,6 +1,7 @@
 import { pipelineStages, sectionCopy } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ToolLogo } from "@/components/ui/ToolLogo";
+import { cn } from "@/components/ui/cn";
 
 /**
  * Stage nodes on the board (SVG user units, viewBox 0 0 640 460). The path only
@@ -75,7 +76,7 @@ export function HowISell({ index }: { index: string }) {
                   data-name={stage.name}
                   data-value={stage.stat?.value ?? ""}
                   data-label={stage.stat?.label ?? stage.title}
-                  className={`pipeline-step relative${i === 0 ? "is-active" : ""}`}
+                  className={cn("pipeline-step relative", i === 0 && "is-active")}
                 >
                   <span className="pipeline-step-node" aria-hidden="true">
                     <span className="mono-num">{String(i + 1).padStart(2, "0")}</span>
@@ -110,7 +111,7 @@ export function HowISell({ index }: { index: string }) {
                   ) : null}
                   {stage.stat ? (
                     <p className="step-stat mt-5 flex items-baseline gap-3">
-                      <span className="font-mono text-2xl font-medium text-gold-text">
+                      <span className="shrink-0 font-mono text-2xl font-medium whitespace-nowrap text-gold-text">
                         {stage.stat.value}
                       </span>
                       <span className="text-sm text-muted">{stage.stat.label}</span>
@@ -193,7 +194,7 @@ export function HowISell({ index }: { index: string }) {
               {/* Positioned by the motion runtime (it rides the path, staying inside the board) */}
               <div
                 data-deal-card
-                className="absolute top-0 left-0 w-[13.5rem] will-change-transform"
+                className="absolute top-0 left-0 w-[14.5rem] will-change-transform"
               >
                 <div className="deal-card card relative overflow-visible p-4 shadow-[var(--shadow-card)]">
                   <div className="flex items-center justify-between font-mono text-[0.625rem] tracking-[0.16em] text-muted uppercase">

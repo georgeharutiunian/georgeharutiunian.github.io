@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { m } from "motion/react";
 import { ArrowUpRight, Command, Download, Menu, Search, Timer, X } from "lucide-react";
-import { cvPath, identity, links, navSections } from "@/content/profile";
+import { cvPath, links, navSections } from "@/content/profile";
 import { openCommandMenu, openRecruiterView } from "@/lib/ui-events";
 import { scrollToSection } from "@/lib/scroll";
 import { cn } from "@/components/ui/cn";
@@ -107,19 +107,8 @@ export function Nav({ hasCv, showVideo }: { hasCv: boolean; showVideo: boolean }
           scrolled && "-translate-y-[5px]",
         )}
       >
-        <a
-          href="#top"
-          onClick={go("top")}
-          className={cn(
-            "grid size-10 shrink-0 place-items-center rounded-full border border-gold/70 font-display text-[0.95rem] font-semibold tracking-tight text-gold-text transition-transform duration-500",
-            scrolled && "scale-90",
-          )}
-        >
-          {identity.initials}
-          <span className="sr-only">: {identity.name}, back to top</span>
-        </a>
-
-        <ul className="ml-4 hidden items-center gap-1 lg:flex">
+        {/* Links start at the left edge (the first link's text lines up with the page content). */}
+        <ul className="-ml-3 hidden items-center gap-1 lg:flex">
           {sections.map((s) => (
             <li key={s.id}>
               <a
@@ -216,10 +205,7 @@ export function Nav({ hasCv, showVideo }: { hasCv: boolean; showVideo: boolean }
         }}
       >
         <div className="sheet-panel flex h-full flex-col bg-bg px-6 pt-5 pb-8" data-lenis-prevent>
-          <div className="flex items-center justify-between">
-            <span className="grid size-10 place-items-center rounded-full border border-gold/70 font-display text-[0.95rem] font-semibold text-gold-text">
-              {identity.initials}
-            </span>
+          <div className="flex items-center justify-end">
             <button
               type="button"
               onClick={() => setMenuOpen(false)}

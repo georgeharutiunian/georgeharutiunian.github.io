@@ -45,7 +45,8 @@ export type ToolId =
   | "zoominfo"
   | "brevo"
   | "linkedin-sales-navigator"
-  | "claude";
+  | "claude"
+  | "codex";
 
 export type Tool = {
   id: ToolId;
@@ -152,7 +153,6 @@ export const identity = {
   name: "George Harutyunyan",
   firstName: "George",
   lastName: "Harutyunyan",
-  initials: "GH",
   title: "Full-Cycle Account Executive",
   headline:
     "Full-Cycle Account Executive | Outbound Prospecting & Closing | AI & SaaS Sales | Fintech & B2B Tech",
@@ -293,12 +293,13 @@ export const tools: Record<ToolId, Tool> = {
     url: "https://business.linkedin.com/sales-solutions",
   },
   claude: { id: "claude", name: "Claude", url: "https://claude.ai" },
+  codex: { id: "codex", name: "Codex", url: "https://openai.com/codex" },
 };
 
 /** Order of the two marquee rows (they move in opposite directions). */
 export const toolMarqueeRows: ToolId[][] = [
   ["hubspot", "salesforce", "linkedin-sales-navigator", "apollo", "clay", "gong"],
-  ["zoominfo", "lemlist", "instantly", "aircall", "brevo", "claude"],
+  ["zoominfo", "lemlist", "instantly", "aircall", "brevo", "claude", "codex"],
 ];
 
 // ── Experience (oldest first, so the timeline shows SDR → AE growth) ────────
@@ -385,7 +386,7 @@ export const experience: Company[] = [
     name: "Solicy",
     logo: null,
     oneLiner: "AI and blockchain software development, 45+ projects",
-    stack: ["hubspot", "apollo", "instantly", "linkedin-sales-navigator", "claude"],
+    stack: ["hubspot", "apollo", "instantly", "linkedin-sales-navigator", "claude", "codex"],
     roles: [
       {
         id: "solicy-ae",
@@ -425,6 +426,7 @@ export const experience: Company[] = [
       "aircall",
       "linkedin-sales-navigator",
       "claude",
+      "codex",
     ],
     roles: [
       {
@@ -563,8 +565,8 @@ export const aiWorkflow: WorkflowStep[] = [
   {
     id: "research",
     title: "Research accounts and contacts",
-    body: "I research accounts and contacts in LinkedIn Sales Navigator before the first touch.",
-    tools: ["linkedin-sales-navigator"],
+    body: "I find the right accounts and people in Sales Navigator, Apollo, Clay and ZoomInfo. Claude and Codex help me research each one before the first touch.",
+    tools: ["claude", "codex", "linkedin-sales-navigator", "apollo", "clay", "zoominfo"],
     needsReview: true,
   },
   {
@@ -577,18 +579,21 @@ export const aiWorkflow: WorkflowStep[] = [
   {
     id: "outreach",
     title: "Write and test outreach",
-    body: "I write outreach with Claude, then test it in Lemlist and Instantly.",
-    tools: ["claude", "lemlist", "instantly"],
+    body: "I write and sharpen outreach with Claude and Codex, then test it in Lemlist, Instantly and Brevo.",
+    tools: ["claude", "codex", "lemlist", "instantly", "brevo"],
     needsReview: true,
   },
   {
     id: "calls-crm",
     title: "Prep calls, review recordings, keep the CRM clean",
-    body: "I prep calls, review recordings in Gong, and keep HubSpot and Salesforce clean.",
-    tools: ["gong", "hubspot", "salesforce"],
+    body: "Claude and Codex help me prep calls and review Gong recordings. I call through Aircall and keep HubSpot and Salesforce clean.",
+    tools: ["claude", "codex", "gong", "aircall", "hubspot", "salesforce"],
     needsReview: true,
   },
 ];
+
+/** The AI assistants in the workflow (shown apart from the rest of the stack). */
+export const aiTools: ToolId[] = ["claude", "codex"];
 
 export const aiWorkflowCertNote =
   "Backed by Anthropic's AI Fluency and AI: Framework & Foundations certifications (2025).";
@@ -653,7 +658,9 @@ export const skillGroups: SkillGroup[] = [
       "ZoomInfo",
       "Brevo",
       "LinkedIn Sales Navigator",
-      "AI-Assisted Sales Workflows (Claude)",
+      "AI-Assisted Sales Workflows",
+      "Claude",
+      "Codex",
     ],
   },
   {
@@ -692,6 +699,7 @@ export const topTools: ToolId[] = [
   "gong",
   "zoominfo",
   "claude",
+  "codex",
 ];
 
 // ── Education, certifications, languages ────────────────────────────────────
@@ -759,9 +767,12 @@ export const sectionCopy = {
       "Oldest first, so you can see the growth: TCO SDR → Zocdoc SDR → Zocdoc AE → Solicy AE → 10Web AE.",
   },
   aiWorkflow: {
-    eyebrow: "AI sales workflow · Claude",
+    eyebrow: "AI sales workflow · Claude & Codex",
     title: "My AI-assisted sales workflow.",
-    intro: "Four steps from first research to a clean CRM, with Claude and my sales tools.",
+    intro:
+      "Four steps from first research to a clean CRM, with Claude, Codex and my whole sales stack.",
+    aiLabel: "With AI",
+    toolsLabel: "In my stack",
   },
   skills: {
     eyebrow: "Skills & sales stack",

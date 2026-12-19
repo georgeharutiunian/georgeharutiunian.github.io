@@ -1,87 +1,46 @@
 /**
- * Generates the "GH" favicon and app icons (gold on navy) into /public.
- * Run once with `npm run icons` (the files are committed).
+ * Generates the favicon and app icons (a gold line portrait of George on navy) into /public.
+ * Run with `npm run icons` after changing scripts/icon/*.svg (the files are committed).
  *   favicon.ico (16/32/48), apple-touch-icon.png (180), icon-192.png, icon-512.png,
  *   icon-maskable-512.png
+ * 16 and 32 px use portrait-small.svg (bolder, fewer details); bigger sizes use portrait.svg.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { createElement as h } from "react";
-import { ImageResponse } from "next/og.js";
+import sharp from "sharp";
 
 const root = path.resolve(import.meta.dirname, "..");
 const pub = (f) => path.join(root, "public", f);
 const NAVY = "#0D1B2A";
-const GOLD = "#E9B44C";
 
-const fraunces = await readFile(
-  path.join(root, "node_modules/@fontsource/fraunces/files/fraunces-latin-600-normal.woff"),
-);
+/** The drawing inside an SVG file, without its outer <svg> tag or comments. */
+async function drawing(file) {
+  const svg = await readFile(path.join(root, "scripts/icon", file), "utf8");
+  return svg
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/^[\s\S]*?<svg[^>]*>/, "")
+    .replace(/<\/svg>\s*$/, "");
+}
 
-/** shape: "rounded" (transparent corners) | "square" (full bleed) */
-async function render(size, { shape = "rounded", frame = false, scale = 0.5 } = {}) {
-  const radius = shape === "rounded" ? Math.round(size * 0.22) : 0;
-  const inset = Math.round(size * 0.1);
-  const children = [
-    h(
-      "div",
-      {
-        key: "t",
-        style: {
-          display: "flex",
-          fontFamily: "Fraunces",
-          fontWeight: 600,
-          fontSize: Math.round(size * scale),
-          letterSpacing: `${-0.02 * size * scale}px`,
-          color: GOLD,
-          lineHeight: 1,
-          marginTop: Math.round(size * 0.02),
-        },
-      },
-      "GH",
-    ),
-  ];
-  if (frame) {
-    children.push(
-      h("div", {
-        key: "f",
-        style: {
-          position: "absolute",
-          top: inset,
-          left: inset,
-          right: inset,
-          bottom: inset,
-          border: `${Math.max(1, Math.round(size / 90))}px solid ${GOLD}`,
-          borderRadius: Math.round(radius * 0.55),
-          opacity: 0.55,
-        },
-      }),
-    );
-  }
-  const res = new ImageResponse(
-    h(
-      "div",
-      {
-        style: {
-          position: "relative",
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: NAVY,
-          borderRadius: radius,
-        },
-      },
-      ...children,
-    ),
-    {
-      width: size,
-      height: size,
-      fonts: [{ name: "Fraunces", data: fraunces, weight: 600, style: "normal" }],
-    },
-  );
-  return Buffer.from(await res.arrayBuffer());
+const full = await drawing("portrait.svg");
+const small = await drawing("portrait-small.svg");
+
+/**
+ * shape: "rounded" (transparent corners, like the tab icon) | "square" (full bleed, for
+ * platforms that apply their own mask). scale shrinks the drawing toward the centre.
+ */
+async function render(size, { art = full, shape = "rounded", scale = 1 } = {}) {
+  const radius = shape === "rounded" ? (size <= 32 ? 120 : 146) : 0;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+    <rect width="640" height="640" rx="${radius}" fill="${NAVY}"/>
+    <g transform="translate(320 320) scale(${scale}) translate(-320 -320)">${art}</g>
+  </svg>`;
+  // Draw at four times the size, then scale down, for clean edges at small sizes.
+  const big = Math.max(size * 4, 256);
+  return sharp(Buffer.from(svg), { density: (72 * big) / 640 })
+    .resize(size, size)
+    .png({ compressionLevel: 9 })
+    .toBuffer();
 }
 
 /** Packs PNG images into an .ico (PNG-compressed entries). */
@@ -106,25 +65,15 @@ function toIco(images) {
   return Buffer.concat([header, ...images.map((i) => i.png)]);
 }
 
-const ico = [];
-for (const size of [16, 32, 48]) {
-  ico.push({
-    size,
-    png: await render(size, { shape: "rounded", scale: size <= 16 ? 0.52 : 0.54 }),
-  });
-}
+const ico = [
+  { size: 16, png: await render(16, { art: small }) },
+  { size: 32, png: await render(32, { art: small }) },
+  { size: 48, png: await render(48) },
+];
 await writeFile(pub("favicon.ico"), toIco(ico));
-await writeFile(
-  pub("apple-touch-icon.png"),
-  await render(180, { shape: "square", frame: true, scale: 0.42 }),
-);
-await writeFile(
-  pub("icon-192.png"),
-  await render(192, { shape: "rounded", frame: true, scale: 0.42 }),
-);
-await writeFile(
-  pub("icon-512.png"),
-  await render(512, { shape: "rounded", frame: true, scale: 0.42 }),
-);
-await writeFile(pub("icon-maskable-512.png"), await render(512, { shape: "square", scale: 0.34 }));
+await writeFile(pub("apple-touch-icon.png"), await render(180, { shape: "square", scale: 0.92 }));
+await writeFile(pub("icon-192.png"), await render(192));
+await writeFile(pub("icon-512.png"), await render(512));
+// Maskable: the drawing stays inside the central safe circle (80% of the width)
+await writeFile(pub("icon-maskable-512.png"), await render(512, { shape: "square", scale: 0.78 }));
 console.log("Icons written to /public");

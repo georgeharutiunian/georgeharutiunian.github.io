@@ -4,10 +4,10 @@ import { ToolLogo } from "@/components/ui/ToolLogo";
 import { toolLogos } from "@/components/ui/logos";
 import { MarqueeControls } from "./Marquee";
 
+// Stack items that name a tool get its logo.
 const toolByName = new Map(
   Object.values(tools).map((t) => [t.name.toLowerCase(), t.id] as [string, ToolId]),
 );
-toolByName.set("ai-assisted sales workflows (claude)", "claude");
 
 function MarqueeRow({
   ids,
@@ -57,11 +57,7 @@ export function Skills({ index }: { index: string }) {
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group) => (
-            <div
-              key={group.id}
-              data-reveal
-              className={`card card-hairline p-6 sm:p-7${group.id === "closing" ? "lg:row-span-2" : ""}`}
-            >
+            <div key={group.id} data-reveal className="card card-hairline p-6 sm:p-7">
               <h3 className="eyebrow">{group.name}</h3>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {group.items.map((item) => {
