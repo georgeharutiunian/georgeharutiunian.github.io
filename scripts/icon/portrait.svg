@@ -1,5 +1,6 @@
+<!-- Gold line portrait of George, drawn from his headshot. The drawing only:
+     scripts/generate-icons.mjs adds the navy tile. Used for icons 48 px and up. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-  <rect width="640" height="640" rx="146" fill="#0D1B2A"/>
   <g fill="#E9B44C">
     <path d="M178 184 C178 132 214 80 276 58 C300 50 322 38 350 40 C364 30 392 28 414 40 C446 56 468 92 470 136 C471 156 467 172 461 186 C452 168 432 154 406 148 C398 158 384 162 370 156 C342 144 302 142 270 148 C236 155 206 166 178 184 Z"/>
     <path d="M164 300 C154 250 156 196 184 158 L206 172 C190 206 180 248 176 300 Z"/>

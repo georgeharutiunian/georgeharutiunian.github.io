@@ -14,15 +14,17 @@ const IVORY = "#F4EFE6";
 const MUTED = "#9AA7B8";
 const GOLD = "#E9B44C";
 
+// Satori needs WOFF or TTF (not WOFF2), so it reads the static files from @fontsource.
 const font = (pkg: string, file: string) =>
   readFile(path.join(process.cwd(), "node_modules/@fontsource", pkg, "files", file));
 
 export async function GET() {
-  const [fraunces, inter, interMedium, mono] = await Promise.all([
-    font("fraunces", "fraunces-latin-600-normal.woff"),
-    font("inter", "inter-latin-400-normal.woff"),
-    font("inter", "inter-latin-500-normal.woff"),
-    font("jetbrains-mono", "jetbrains-mono-latin-500-normal.woff"),
+  const [display, displayMedium, sans, sansMedium, mono] = await Promise.all([
+    font("funnel-display", "funnel-display-latin-400-normal.woff"),
+    font("funnel-display", "funnel-display-latin-500-normal.woff"),
+    font("funnel-sans", "funnel-sans-latin-400-normal.woff"),
+    font("funnel-sans", "funnel-sans-latin-500-normal.woff"),
+    font("martian-mono", "martian-mono-latin-500-normal.woff"),
   ]);
 
   // Only the cropped headshot is ever used (never the uncropped original).
@@ -45,19 +47,19 @@ export async function GET() {
         display: "flex",
         position: "relative",
         background: NAVY,
-        backgroundImage: `radial-gradient(circle at 78% 30%, rgba(233,180,76,0.12), rgba(13,27,42,0) 45%)`,
+        backgroundImage: `radial-gradient(circle at 79% 50%, rgba(233,180,76,0.12), rgba(13,27,42,0) 42%)`,
         color: IVORY,
-        fontFamily: "Inter",
+        fontFamily: "Funnel Sans",
         padding: "64px 72px",
       }}
     >
-      <div style={{ display: "flex", flexDirection: "column", width: 700, height: "100%" }}>
+      <div style={{ display: "flex", flexDirection: "column", width: 660, height: "100%" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <div
             style={{
               display: "flex",
-              fontFamily: "JetBrains Mono",
-              fontSize: 18,
+              fontFamily: "Martian Mono",
+              fontSize: 16,
               color: MUTED,
               letterSpacing: 1,
             }}
@@ -71,10 +73,11 @@ export async function GET() {
             display: "flex",
             flexDirection: "column",
             marginTop: 40,
-            fontFamily: "Fraunces",
-            fontSize: 84,
-            lineHeight: 0.98,
-            letterSpacing: -2.5,
+            fontFamily: "Funnel Display",
+            fontWeight: 500,
+            fontSize: 82,
+            lineHeight: 1,
+            letterSpacing: -2,
           }}
         >
           <span>{identity.firstName}</span>
@@ -83,8 +86,8 @@ export async function GET() {
         <div
           style={{
             display: "flex",
-            marginTop: 22,
-            fontFamily: "Fraunces",
+            marginTop: 24,
+            fontFamily: "Funnel Display",
             fontSize: 34,
             color: GOLD,
           }}
@@ -102,22 +105,22 @@ export async function GET() {
             <div key={r.company} style={{ display: "flex", flexDirection: "column" }}>
               <span
                 style={{
-                  fontFamily: "JetBrains Mono",
-                  fontSize: 54,
+                  fontFamily: "Martian Mono",
+                  fontSize: 46,
                   lineHeight: 1,
                   color: GOLD,
-                  letterSpacing: -2,
+                  letterSpacing: -1.5,
                 }}
               >
                 {r.attainment}%
               </span>
               <span
                 style={{
-                  marginTop: 10,
-                  fontFamily: "JetBrains Mono",
-                  fontSize: 16,
+                  marginTop: 12,
+                  fontFamily: "Martian Mono",
+                  fontSize: 13,
                   color: MUTED,
-                  letterSpacing: 2,
+                  letterSpacing: 1.5,
                   textTransform: "uppercase",
                 }}
               >
@@ -135,17 +138,23 @@ export async function GET() {
               }}
             >
               <span
-                style={{ fontFamily: "JetBrains Mono", fontSize: 36, lineHeight: 1, color: IVORY }}
+                style={{
+                  fontFamily: "Martian Mono",
+                  fontSize: 32,
+                  lineHeight: 1,
+                  color: IVORY,
+                  letterSpacing: -1,
+                }}
               >
                 {closedText}
               </span>
               <span
                 style={{
-                  marginTop: 10,
-                  fontFamily: "JetBrains Mono",
-                  fontSize: 16,
+                  marginTop: 12,
+                  fontFamily: "Martian Mono",
+                  fontSize: 13,
                   color: MUTED,
-                  letterSpacing: 2,
+                  letterSpacing: 1.5,
                   textTransform: "uppercase",
                 }}
               >
@@ -156,38 +165,49 @@ export async function GET() {
         </div>
       </div>
 
+      {/* Round photo with a thin gold ring and a faint offset ring, as in the hero */}
       <div
         style={{
           display: "flex",
           position: "absolute",
-          right: 76,
-          top: 128,
-          width: 300,
-          height: 375,
+          right: 92,
+          top: 150,
+          width: 330,
+          height: 330,
         }}
       >
         <div
           style={{
             display: "flex",
             position: "absolute",
-            left: -14,
-            top: -14,
-            width: 328,
-            height: 403,
-            borderRadius: 30,
+            left: -6,
+            top: -6,
+            width: 362,
+            height: 362,
+            borderRadius: 999,
+            border: "1.5px solid rgba(244,239,230,0.12)",
+          }}
+        />
+        <div
+          style={{
+            display: "flex",
+            position: "absolute",
+            left: -16,
+            top: -16,
+            width: 362,
+            height: 362,
+            borderRadius: 999,
             border: "1.5px solid rgba(233,180,76,0.6)",
           }}
         />
         <div
           style={{
             display: "flex",
-            width: 300,
-            height: 375,
-            borderRadius: 22,
+            width: 330,
+            height: 330,
+            borderRadius: 999,
             overflow: "hidden",
             background: SURFACE,
-            alignItems: "center",
-            justifyContent: "center",
           }}
         >
           {photo ? (
@@ -195,9 +215,9 @@ export async function GET() {
             <img
               src={photo}
               alt=""
-              width={375}
-              height={375}
-              style={{ width: 375, height: 375, objectFit: "cover", marginLeft: -37 }}
+              width={330}
+              height={330}
+              style={{ width: 330, height: 330, objectFit: "cover" }}
             />
           ) : (
             <span style={{ display: "flex" }} />
@@ -209,10 +229,11 @@ export async function GET() {
       width: 1200,
       height: 630,
       fonts: [
-        { name: "Fraunces", data: fraunces, weight: 600, style: "normal" },
-        { name: "Inter", data: inter, weight: 400, style: "normal" },
-        { name: "Inter", data: interMedium, weight: 500, style: "normal" },
-        { name: "JetBrains Mono", data: mono, weight: 500, style: "normal" },
+        { name: "Funnel Display", data: display, weight: 400, style: "normal" },
+        { name: "Funnel Display", data: displayMedium, weight: 500, style: "normal" },
+        { name: "Funnel Sans", data: sans, weight: 400, style: "normal" },
+        { name: "Funnel Sans", data: sansMedium, weight: 500, style: "normal" },
+        { name: "Martian Mono", data: mono, weight: 500, style: "normal" },
       ],
     },
   );

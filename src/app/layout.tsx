@@ -12,26 +12,25 @@ import { DialogFocusTrap } from "@/components/site/DialogFocusTrap";
 import { Toaster } from "@/components/ui/Toaster";
 import "./globals.css";
 
-// Self-hosted, trimmed Latin subsets of Fraunces, Inter and JetBrains Mono (SIL OFL 1.1).
-// Fraunces keeps optical size and weight; its SOFT axis is fixed at 50 ("slightly soft").
-// How they were made: src/app/fonts/README.md.
-const fraunces = localFont({
-  src: [{ path: "./fonts/fraunces-latin.woff2", weight: "300 700", style: "normal" }],
-  variable: "--font-fraunces",
-  display: "swap",
-  adjustFontFallback: "Times New Roman",
-});
-
-const inter = localFont({
-  src: [{ path: "./fonts/inter-latin.woff2", weight: "100 900", style: "normal" }],
-  variable: "--font-inter",
+// Self-hosted, trimmed Latin subsets of Funnel Display, Funnel Sans and Martian Mono
+// (SIL OFL 1.1). How they were made: src/app/fonts/README.md.
+const funnelDisplay = localFont({
+  src: [{ path: "./fonts/funnel-display-latin.woff2", weight: "400 700", style: "normal" }],
+  variable: "--font-funnel-display",
   display: "swap",
   adjustFontFallback: "Arial",
 });
 
-const jetbrains = localFont({
-  src: [{ path: "./fonts/jetbrains-mono-latin.woff2", weight: "100 800", style: "normal" }],
-  variable: "--font-jetbrains",
+const funnelSans = localFont({
+  src: [{ path: "./fonts/funnel-sans-latin.woff2", weight: "400 700", style: "normal" }],
+  variable: "--font-funnel-sans",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
+
+const martianMono = localFont({
+  src: [{ path: "./fonts/martian-mono-latin.woff2", weight: "400 700", style: "normal" }],
+  variable: "--font-martian-mono",
   display: "swap",
   adjustFontFallback: "Arial",
 });
@@ -125,7 +124,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}
+      className={`${funnelDisplay.variable} ${funnelSans.variable} ${martianMono.variable}`}
       suppressHydrationWarning
     >
       <head>

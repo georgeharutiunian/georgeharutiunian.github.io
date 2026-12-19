@@ -743,10 +743,6 @@ export const languages: Language[] = [
 // ── Section headings: the small label, the heading and the line under it ─────
 
 export const sectionCopy = {
-  hero: {
-    /** Labels of the fact list in the "Record" hero layout. */
-    record: { role: "Role", focus: "Focus", basedIn: "Based in", status: "Status" },
-  },
   results: {
     eyebrow: "Results · Quota attainment",
     title: "I beat quota in every AE role, and the results grew each time.",

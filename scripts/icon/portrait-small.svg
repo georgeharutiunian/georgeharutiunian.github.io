@@ -1,0 +1,16 @@
+<!-- The same portrait, simplified and drawn bolder so it still reads at 16 and 32 px. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+  <g transform="translate(320 312) scale(1.05) translate(-320 -300)">
+    <g fill="#E9B44C">
+      <path d="M170 196 C170 132 214 70 280 50 C304 42 326 32 352 34 C368 24 396 24 418 36 C452 54 476 94 478 140 C479 162 474 180 466 196 C456 174 434 160 406 154 C396 164 382 168 368 162 C340 150 302 148 268 154 C232 161 200 174 170 196 Z"/>
+      <path d="M156 300 C146 250 150 196 178 156 L210 176 C194 208 186 250 184 300 Z"/>
+      <path d="M484 300 C490 250 486 196 462 156 L430 172 C446 206 456 246 456 300 Z"/>
+      <ellipse cx="240" cy="304" rx="32" ry="20"/>
+      <ellipse cx="400" cy="304" rx="32" ry="20"/>
+    </g>
+    <g fill="none" stroke="#E9B44C" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M170 300 C174 420 220 520 320 560 C420 520 466 420 470 300"/>
+      <path d="M232 418 C270 462 370 462 408 418"/>
+    </g>
+  </g>
+</svg>
