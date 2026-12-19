@@ -56,22 +56,6 @@ export async function GET() {
           <div
             style={{
               display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: 46,
-              height: 46,
-              borderRadius: 12,
-              border: `1.5px solid ${GOLD}`,
-              color: GOLD,
-              fontFamily: "Fraunces",
-              fontSize: 22,
-            }}
-          >
-            GH
-          </div>
-          <div
-            style={{
-              display: "flex",
               fontFamily: "JetBrains Mono",
               fontSize: 18,
               color: MUTED,
@@ -216,7 +200,7 @@ export async function GET() {
               style={{ width: 375, height: 375, objectFit: "cover", marginLeft: -37 }}
             />
           ) : (
-            <span style={{ fontFamily: "Fraunces", fontSize: 120, color: GOLD }}>GH</span>
+            <span style={{ display: "flex" }} />
           )}
         </div>
       </div>

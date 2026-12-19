@@ -4,10 +4,10 @@ import { ToolLogo } from "@/components/ui/ToolLogo";
 import { toolLogos } from "@/components/ui/logos";
 import { MarqueeControls } from "./Marquee";
 
+// Stack items that name a tool get its logo.
 const toolByName = new Map(
   Object.values(tools).map((t) => [t.name.toLowerCase(), t.id] as [string, ToolId]),
 );
-toolByName.set("ai-assisted sales workflows (claude)", "claude");
 
 function MarqueeRow({
   ids,

@@ -57,14 +57,8 @@ export function Photo({
   );
 }
 
-/** Tasteful navy placeholder used if a photo file is missing. */
-export function PhotoPlaceholder({
-  label = "GH",
-  className,
-}: {
-  label?: string;
-  className?: string;
-}) {
+/** Tasteful navy placeholder used if a photo file is missing (no initials). */
+export function PhotoPlaceholder({ className }: { className?: string }) {
   return (
     <div
       role="img"
@@ -73,10 +67,6 @@ export function PhotoPlaceholder({
         "grid h-full w-full place-items-center bg-[radial-gradient(circle_at_50%_35%,#1e3149,#0d1b2a_70%)]",
         className,
       )}
-    >
-      <span className="font-display text-[clamp(3rem,10vw,6rem)] tracking-tight text-[#e9b44c]">
-        {label}
-      </span>
-    </div>
+    />
   );
 }

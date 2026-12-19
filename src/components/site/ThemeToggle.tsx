@@ -22,8 +22,9 @@ export function ThemeToggle({ className }: { className?: string }) {
       )}
     >
       <AnimatePresence mode="wait" initial={false}>
+        {/* The icon shows the theme you switch to: a moon in light mode, a sun in dark mode. */}
         <m.span
-          key={isLight ? "sun" : "moon"}
+          key={isLight ? "moon" : "sun"}
           initial={{ rotate: -90, scale: 0.4, opacity: 0 }}
           animate={{ rotate: 0, scale: 1, opacity: 1 }}
           exit={{ rotate: 90, scale: 0.4, opacity: 0 }}
@@ -31,9 +32,9 @@ export function ThemeToggle({ className }: { className?: string }) {
           className="grid place-items-center"
         >
           {isLight ? (
-            <Sun aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
-          ) : (
             <Moon aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
+          ) : (
+            <Sun aria-hidden="true" className="size-[18px]" strokeWidth={1.8} />
           )}
         </m.span>
       </AnimatePresence>

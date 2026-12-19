@@ -15,6 +15,6 @@ if (!hasCv) {
 }
 if (!hasHeadshot) {
   console.warn(
-    `\n⚠  Cropped headshot not found (public${headshot.base}.webp): showing the "GH" placeholder. Run \`npm run images\`.\n`,
+    `\n⚠  Cropped headshot not found (public${headshot.base}.webp): showing a plain placeholder. Run \`npm run images\`.\n`,
   );
 }
