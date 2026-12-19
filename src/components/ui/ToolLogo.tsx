@@ -24,6 +24,7 @@ export function ToolLogo({
   showLabel,
   className,
   decorative = false,
+  withFormerName = false,
 }: {
   id: ToolId;
   size?: Size;
@@ -32,9 +33,11 @@ export function ToolLogo({
   className?: string;
   /** Hide the name from screen readers (when it's already announced nearby). */
   decorative?: boolean;
+  /** Add the tool's former name, e.g. "Brevo (Sendinblue)". */
+  withFormerName?: boolean;
 }) {
   const asset = toolLogos[id];
-  const name = tools[id].name;
+  const name = withFormerName ? toolName(id) : tools[id].name;
   const label = showLabel ?? asset.label;
   // Wordmarks without a text label get a little more height at chip size.
   const boost = asset.kind === "file" && !asset.label && size === "xs" ? 1.25 : 1;
@@ -93,4 +96,10 @@ export function ToolLogo({
       )}
     </span>
   );
+}
+
+/** A tool's name with its former name, if it has one: "Brevo (Sendinblue)". */
+export function toolName(id: ToolId) {
+  const t = tools[id];
+  return t.formerly ? `${t.name} (${t.formerly})` : t.name;
 }

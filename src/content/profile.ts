@@ -50,6 +50,8 @@ export type ToolId =
 export type Tool = {
   id: ToolId;
   name: string;
+  /** Former name, shown after the name in the stack of the role that used it. */
+  formerly?: string;
   /** The tool's website (used as a reference only). */
   url: string;
 };
@@ -64,7 +66,8 @@ export type Role = {
   /** ISO dates for <time dateTime>. `null` end means "Present". */
   startISO: string;
   endISO: string | null;
-  employment: string;
+  /** Left out when the brief gives none. */
+  employment?: string;
   location: string;
   workType: string;
   quota?: string;
@@ -283,7 +286,7 @@ export const tools: Record<ToolId, Tool> = {
   gong: { id: "gong", name: "Gong", url: "https://www.gong.io" },
   aircall: { id: "aircall", name: "Aircall", url: "https://aircall.io" },
   zoominfo: { id: "zoominfo", name: "ZoomInfo", url: "https://www.zoominfo.com" },
-  brevo: { id: "brevo", name: "Brevo", url: "https://www.brevo.com" },
+  brevo: { id: "brevo", name: "Brevo", formerly: "Sendinblue", url: "https://www.brevo.com" },
   "linkedin-sales-navigator": {
     id: "linkedin-sales-navigator",
     name: "LinkedIn Sales Navigator",
@@ -307,7 +310,6 @@ export const experience: Company[] = [
   {
     id: "tco",
     name: "TCO - Software Development",
-    url: "https://tco.am",
     logo: null,
     oneLiner: "Web and mobile development company, 80+ clients",
     stack: ["hubspot", "zoominfo", "brevo", "linkedin-sales-navigator"],
@@ -350,7 +352,6 @@ export const experience: Company[] = [
         end: "Oct 2022",
         startISO: "2022-07",
         endISO: "2022-10",
-        employment: "Full-time",
         location: "New York City Metropolitan Area",
         workType: "On-site",
         bullets: [
@@ -382,7 +383,6 @@ export const experience: Company[] = [
   {
     id: "solicy",
     name: "Solicy",
-    url: "https://solicy.net",
     logo: null,
     oneLiner: "AI and blockchain software development, 45+ projects",
     stack: ["hubspot", "apollo", "instantly", "linkedin-sales-navigator", "claude"],
@@ -490,7 +490,7 @@ export const dealStories: DealStory[] = [
     id: "solicy-team",
     company: "Solicy",
     title: "Solicy: multiplying the team",
-    metric: { value: "2×", label: "monthly booked meetings for my SDRs" },
+    metric: { value: "2×", label: "monthly booked meetings for the SDRs I coached" },
     context: "At Solicy I sourced most of my deals through my own outbound prospecting.",
     action: "I coached 6 SDRs weekly and grew pipeline 45% in my first year.",
     result:
@@ -563,21 +563,21 @@ export const aiWorkflow: WorkflowStep[] = [
   {
     id: "research",
     title: "Research accounts and contacts",
-    body: "I research every account and contact in LinkedIn Sales Navigator before the first touch.",
+    body: "I research accounts and contacts in LinkedIn Sales Navigator before the first touch.",
     tools: ["linkedin-sales-navigator"],
     needsReview: true,
   },
   {
     id: "lists",
     title: "Build and enrich lists",
-    body: "I build target lists in Apollo and enrich them in Clay.",
+    body: "I build and enrich target lists with Apollo and Clay.",
     tools: ["apollo", "clay"],
     needsReview: true,
   },
   {
     id: "outreach",
     title: "Write and test outreach",
-    body: "I write outreach with Claude, then test and send it through Lemlist and Instantly.",
+    body: "I write outreach with Claude, then test it in Lemlist and Instantly.",
     tools: ["claude", "lemlist", "instantly"],
     needsReview: true,
   },
@@ -749,8 +749,8 @@ export const sectionCopy = {
   },
   deals: {
     eyebrow: "Deal stories · Closed-won",
-    title: "Four deals, start to finish.",
-    intro: "Context, what I did, and the result. Real accounts, real numbers.",
+    title: "Four wins, start to finish.",
+    intro: "Context, what I did, and the result, with the real numbers.",
   },
   experience: {
     eyebrow: "Experience · SDR to AE",
@@ -761,8 +761,7 @@ export const sectionCopy = {
   aiWorkflow: {
     eyebrow: "AI sales workflow · Claude",
     title: "My AI-assisted sales workflow.",
-    intro:
-      "Four steps from first research to a clean CRM, with Claude and the tools I sell with every day.",
+    intro: "Four steps from first research to a clean CRM, with Claude and my sales tools.",
   },
   skills: {
     eyebrow: "Skills & sales stack",

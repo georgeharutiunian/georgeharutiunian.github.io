@@ -1,8 +1,8 @@
 import { ChevronDown } from "lucide-react";
-import { experience, experienceNote, sectionCopy, tools } from "@/content/profile";
+import { experience, experienceNote, sectionCopy } from "@/content/profile";
 import { EmployerLogo } from "@/components/ui/EmployerLogo";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ToolLogo } from "@/components/ui/ToolLogo";
+import { ToolLogo, toolName } from "@/components/ui/ToolLogo";
 
 const VISIBLE_BULLETS = 3;
 
@@ -99,7 +99,9 @@ export function Experience({ index }: { index: string }) {
                             </p>
                           </div>
                           <p className="mt-3 text-sm text-muted">
-                            {role.employment} · {role.location} ({role.workType.toLowerCase()})
+                            {[role.employment, `${role.location} (${role.workType.toLowerCase()})`]
+                              .filter(Boolean)
+                              .join(" · ")}
                           </p>
                           {role.quota ? (
                             <p className="mt-4 inline-flex flex-wrap items-baseline gap-2 rounded-lg border border-line bg-surface-2/50 px-3 py-2 text-sm">
@@ -148,8 +150,8 @@ export function Experience({ index }: { index: string }) {
                                 aria-label={`Stack at ${company.name}`}
                               >
                                 {company.stack.map((t) => (
-                                  <li key={t} className="logo-host chip" title={tools[t].name}>
-                                    <ToolLogo id={t} size="xs" />
+                                  <li key={t} className="logo-host chip" title={toolName(t)}>
+                                    <ToolLogo id={t} size="xs" withFormerName />
                                   </li>
                                 ))}
                               </ul>
