@@ -107,6 +107,13 @@
 /* ─── Base ─────────────────────────────────────────────────────────────────── */
 
 @layer base {
+  /* No sideways overscroll: on a Mac trackpad, a slightly sideways scroll made Chrome
+     swipe back to the previous page (often the New Tab page), as if the site had closed. */
+  html,
+  body {
+    overscroll-behavior-x: none;
+  }
+
   html {
     overflow-x: clip;
     background: var(--bg);

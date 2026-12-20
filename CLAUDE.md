@@ -116,6 +116,11 @@ primary actions). No purple/blue AI gradients, neon glows or glassmorphism.
 - Dialogs are native `<dialog>` + `showModal()`. `DialogFocusTrap` wraps Tab inside the open
   one. Open the recruiter view with `openRecruiterView()` (pushState, so focus returns to the
   trigger on close), never by assigning `location.hash`.
+- In-page links scroll without changing the URL: on every URL change Chrome first shows the
+  tab icon it saved for that URL, so old icons flashed in the tab. Only the recruiter view
+  changes it (`#recruiter`).
+- `html, body { overscroll-behavior-x: none }` stops Chrome's trackpad swipe-back: a slightly
+  sideways scroll on a Mac took visitors back to their previous page. Keep it.
 - Conditional class names: always use `cn()`. Don't build them with template strings: the
   Prettier Tailwind plugin strips the leading space in the conditional part, which glues two
   classes into one invalid class.
