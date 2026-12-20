@@ -11,8 +11,12 @@ export function getLenis(): LenisLike | undefined {
   return (window as unknown as { __ghLenis?: LenisLike }).__ghLenis;
 }
 
-/** Scrolls to a section (smoothly when allowed) and moves keyboard focus there. */
-export function scrollToSection(id: string, { updateHash = true } = {}) {
+/**
+ * Scrolls to a section (smoothly when allowed) and moves keyboard focus there.
+ * The URL stays as it is: on every URL change Chrome first shows the tab icon it saved
+ * for that URL, so an old icon could flash in the tab.
+ */
+export function scrollToSection(id: string) {
   const target = id === "top" ? document.getElementById("top") : document.getElementById(id);
   if (!target) return;
   const reduce = document.documentElement.classList.contains("reduce-motion");
@@ -28,7 +32,4 @@ export function scrollToSection(id: string, { updateHash = true } = {}) {
   const focusEl = (target.querySelector("h1, h2") as HTMLElement | null) ?? target;
   if (!focusEl.hasAttribute("tabindex")) focusEl.setAttribute("tabindex", "-1");
   focusEl.focus({ preventScroll: true });
-  if (updateHash) {
-    history.replaceState(null, "", id === "top" ? window.location.pathname : `#${id}`);
-  }
 }
