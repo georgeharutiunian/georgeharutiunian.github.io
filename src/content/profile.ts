@@ -132,7 +132,7 @@ export type Certification = {
   name: string;
   issuer?: string;
   year?: string;
-  /** Optional link to the credential. Empty for now. */
+  /** Where the credential can be checked ("Show credential" button). Empty hides it. */
   credentialUrl: string;
 };
 
@@ -186,14 +186,6 @@ export const headshot = {
   width: 685,
   height: 685,
   alt: "George Harutyunyan, Full-Cycle Account Executive, smiling headshot",
-} as const;
-
-export const secondaryPhoto = {
-  base: "/images/george-photo-2",
-  widths: [240, 400, 618],
-  width: 618,
-  height: 618,
-  alt: "George Harutyunyan in a white shirt, resting his chin on his hand, listening",
 } as const;
 
 // ── Headline metrics (hero counters + recruiter view) ───────────────────────
@@ -677,16 +669,35 @@ export const education: Education[] = [
 ];
 
 export const certifications: Certification[] = [
-  { name: "AI Fluency", issuer: "Anthropic", year: "2025", credentialUrl: "" },
-  { name: "AI: Framework & Foundations", issuer: "Anthropic", year: "2025", credentialUrl: "" },
-  { name: "Generative AI Mastermind", issuer: "Outskill", year: "2025", credentialUrl: "" },
-  { name: "Coding for Marketers", credentialUrl: "" },
+  {
+    name: "AI Fluency",
+    issuer: "Anthropic",
+    year: "2025",
+    credentialUrl: "https://verify.skilljar.com/c/dboxjqsxytmt",
+  },
+  {
+    name: "AI: Framework & Foundations",
+    issuer: "Anthropic",
+    year: "2025",
+    credentialUrl: "https://verify.skilljar.com/c/arcu9e8eurk4",
+  },
+  {
+    name: "Generative AI Mastermind",
+    issuer: "Outskill",
+    year: "2025",
+    credentialUrl: "https://drive.google.com/file/d/1pCZUVIHYI6ByBlAIGwenbrA2jusD7g88/view",
+  },
+  {
+    name: "Coding for Marketers",
+    issuer: "Sololearn",
+    credentialUrl: "https://www.sololearn.com/Certificate/CT-OEPXXFPN/pdf",
+  },
 ];
 
 export const languages: Language[] = [
-  { name: "English", level: "Native or Bilingual" },
+  { name: "English", level: "Bilingual" },
   { name: "Russian", level: "Full Professional" },
-  { name: "Armenian", level: "Native" },
+  { name: "Armenian", level: "Mother tongue" },
 ];
 
 // ── Navigation ──────────────────────────────────────────────────────────────

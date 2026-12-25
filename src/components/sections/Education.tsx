@@ -1,4 +1,4 @@
-import { Award, GraduationCap, Languages as LanguagesIcon } from "lucide-react";
+import { ArrowUpRight, Award, GraduationCap, Languages as LanguagesIcon } from "lucide-react";
 import { certifications, education, languages, sectionCopy } from "@/content/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -44,21 +44,21 @@ export function Education({ index }: { index: string }) {
                   <li key={c.name} className="flex items-start gap-3">
                     <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rotate-45 bg-gold" />
                     <div>
+                      <p className="font-medium">{c.name}</p>
+                      {meta ? (
+                        <p className="mt-0.5 font-mono text-[0.75rem] text-muted">{meta}</p>
+                      ) : null}
                       {c.credentialUrl ? (
                         <a
                           href={c.credentialUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-sweep font-medium"
+                          className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1 text-[0.8125rem] font-medium text-text transition-colors hover:border-gold hover:text-gold-text"
                         >
-                          {c.name}
-                          <span className="sr-only"> (credential, opens in a new tab)</span>
+                          Show credential
+                          <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                          <span className="sr-only"> for {c.name} (opens in a new tab)</span>
                         </a>
-                      ) : (
-                        <p className="font-medium">{c.name}</p>
-                      )}
-                      {meta ? (
-                        <p className="mt-0.5 font-mono text-[0.75rem] text-muted">{meta}</p>
                       ) : null}
                     </div>
                   </li>
