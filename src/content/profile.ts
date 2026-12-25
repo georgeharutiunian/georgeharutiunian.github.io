@@ -696,7 +696,7 @@ export const certifications: Certification[] = [
 
 export const languages: Language[] = [
   { name: "English", level: "Bilingual" },
-  { name: "Russian", level: "Full Professional" },
+  { name: "Russian", level: "Full professional" },
   { name: "Armenian", level: "Mother tongue" },
 ];
 
