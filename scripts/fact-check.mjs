@@ -83,7 +83,7 @@ function numberTokens(text) {
  * are skipped here and added below in the format the page shows them.
  */
 function profileStrings(value, key = "", acc = []) {
-  if (key === "headshot" || key === "secondaryPhoto") return acc;
+  if (key === "headshot") return acc;
   if (typeof value === "string") {
     if (!/^(?:https?:|mailto:|tel:|\/)/.test(value)) acc.push(value);
   } else if (Array.isArray(value)) value.forEach((v) => profileStrings(v, key, acc));
@@ -101,9 +101,7 @@ const fmtPart = (p, v = p.value) =>
 const html = readFileSync(htmlFile, "utf8");
 const text = pageText(html);
 const contentStrings = profileStrings(
-  Object.fromEntries(
-    Object.entries(profile).filter(([k]) => !["headshot", "secondaryPhoto"].includes(k)),
-  ),
+  Object.fromEntries(Object.entries(profile).filter(([k]) => k !== "headshot")),
 );
 const known = numberTokens(contentStrings.join("\n"));
 // Numbers stored as numbers, in the format the page shows them.

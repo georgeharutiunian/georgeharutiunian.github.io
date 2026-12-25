@@ -35,15 +35,6 @@ const PHOTOS = [
     widths: [685, 480, 320, 160],
     jpeg: true,
   },
-  {
-    src: "george-photo-2.jpg",
-    out: "george-photo-2",
-    crop: null,
-    // Brighter, flatter original: stretch and darken mid-tones to match the headshot.
-    levels: { lo: 0.22, hi: 0.97, gamma: 1.4, outHi: 0.93 },
-    widths: [618, 400, 240],
-    jpeg: false,
-  },
 ];
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));

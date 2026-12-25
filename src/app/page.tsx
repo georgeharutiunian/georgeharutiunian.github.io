@@ -1,5 +1,5 @@
 import { videoUrl } from "@/content/profile";
-import { hasCv, hasHeadshot, hasSecondaryPhoto } from "@/lib/assets";
+import { hasCv, hasHeadshot } from "@/lib/assets";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -40,7 +40,7 @@ export default function Home() {
         <Skills index={n("skills")} />
         {showVideo ? <Video index={n("video")} /> : null}
         <Education index={n("education")} />
-        <Contact index={n("contact")} hasSecondaryPhoto={hasSecondaryPhoto} />
+        <Contact index={n("contact")} hasHeadshot={hasHeadshot} />
       </main>
       <Footer />
       {/* Overlays: direct children of <body> (the recruiter view prints on its own) */}

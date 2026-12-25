@@ -1,19 +1,13 @@
 import { ArrowUpRight, Phone } from "lucide-react";
 import { LinkedInIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/BrandIcon";
 import { formspreeEndpoint } from "@/config";
-import { identity, links, sectionCopy, secondaryPhoto } from "@/content/profile";
+import { headshot, identity, links, sectionCopy } from "@/content/profile";
 import { Photo } from "@/components/ui/Photo";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ContactForm } from "./ContactForm";
 import { CopyEmailButton } from "./CopyEmailButton";
 
-export function Contact({
-  index,
-  hasSecondaryPhoto,
-}: {
-  index: string;
-  hasSecondaryPhoto: boolean;
-}) {
+export function Contact({ index, hasHeadshot }: { index: string; hasHeadshot: boolean }) {
   const linkedinHandle = links.linkedin
     .replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, "")
     .replace(/\/$/, "");
@@ -69,15 +63,15 @@ export function Contact({
               {sectionCopy.contact.title}
             </h2>
 
-            {hasSecondaryPhoto ? (
+            {hasHeadshot ? (
               <figure data-reveal className="mt-10 flex items-center gap-5">
                 <span className="photo-frame relative block size-24 shrink-0 overflow-hidden rounded-full border border-gold/60 p-1 sm:size-28">
                   <span className="relative block size-full overflow-hidden rounded-full">
                     <Photo
-                      {...secondaryPhoto}
+                      {...headshot}
                       sizes="112px"
                       className="h-full w-full"
-                      objectPosition="50% 35%"
+                      objectPosition="50% 45%"
                     />
                     <span className="photo-vignette" aria-hidden="true" />
                     <span className="photo-grain" aria-hidden="true" />
